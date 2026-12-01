@@ -868,7 +868,7 @@ renderListings('property');
 
 /* === 3va-checkout-module.js === */
 (function() {
-  var BANK_CONFIG = { bankName: "Official Invoice & PPAT Settlement Desk", accountHolder: "EASTVENTURA (Verified via Admin)", accountNumber: 'Official Escrow via WA +62 812-3707-9929 / contact@eastventura.biz.id' };
+  var BANK_CONFIG = { bankName: "Official Invoice & PPAT Settlement Desk", accountHolder: "EASTVENTURA (Verified via Admin)", accountNumber: 'Official Settlement Desk via WA +62 812-3707-9929 / contact@eastventura.biz.id' };
   var dpTimerInterval = null, isDpPaid = false, netOffsetMs = 0, netSynced = false;
   function getMonotonicNow() { return (netSynced && performance.now) ? Math.round(netOffsetMs + performance.now()) : Date.now(); }
   function syncNetworkTime(cb) {
@@ -1435,7 +1435,7 @@ renderListings('property');
     const d2 = document.getElementById('userWorkTo')?.value || 'TBD';
     if (confirm('URGENT SERVICE CALL (eastventura.biz.id):\nNeed urgent deployment on a holiday/rest day?\n\nClick OK to connect via WhatsApp (+62 812-3707-9929).')) {
       const txt = encodeURIComponent('Halo Admin Service Call eastventura.biz.id, saya membutuhkan layanan URGENT pada hari libur/khusus.\nDetail: ' + code + '\nTarget Jadwal: ' + d1 + ' s.d. ' + d2);
-      window.open('https://wa.me?text=' + txt, '_blank');
+      window.open('https://wa.me/6281237079929?text=' + txt, '_blank');
     }
   };
 
@@ -2158,7 +2158,7 @@ renderListings('property');
     if (bd && isAuthorOpen() && !document.getElementById("eva5AuthorInline")) {
       var bar = document.createElement("div"); bar.id = "eva5AuthorInline";
       bar.style.cssText = "margin-bottom:10px;padding:8px 10px;background:#0f172a;color:#f8fafc;border:1.5px solid #b68a4c;border-radius:7px;font-size:11.5px;";
-      bar.innerHTML = "<b style=\"color:#fcd34d;\">✦ AUTHOR:</b> <input id=\"aCodeIn\" value=\"3VA-101\" style=\"width:85px;padding:2px 5px;color:#000;border-radius:4px;\"> <button type=\"button\" id=\"aSetBtn\" style=\"background:#16a34a;color:#fff;border:none;padding:3px 7px;border-radius:4px;cursor:pointer;\">✓ DP PAID</button> <button type=\"button\" id=\"aClrBtn\" style=\"background:#475569;color:#fff;border:none;padding:3px 7px;border-radius:4px;cursor:pointer;\">Reset</button> <a href=\"https://wa.me\" target=\"_blank\" style=\"color:#86efac;margin-left:4px;\">WA-25</a> | <a href=\"https://t.me\" target=\"_blank\" style=\"color:#7dd3fc;\">TG</a> | <a href=\"https://atrbpn.go.id\" target=\"_blank\" style=\"color:#fde68a;\">BPN</a>";
+      bar.innerHTML = "<b style=\"color:#fcd34d;\">✦ AUTHOR:</b> <input id=\"aCodeIn\" value=\"3VA-101\" style=\"width:85px;padding:2px 5px;color:#000;border-radius:4px;\"> <button type=\"button\" id=\"aSetBtn\" style=\"background:#16a34a;color:#fff;border:none;padding:3px 7px;border-radius:4px;cursor:pointer;\">✓ DP PAID</button> <button type=\"button\" id=\"aClrBtn\" style=\"background:#475569;color:#fff;border:none;padding:3px 7px;border-radius:4px;cursor:pointer;\">Reset</button> <a href=\"https://wa.me/6281237079929\" target=\"_blank\" style=\"color:#86efac;margin-left:4px;\">WA-25</a> | <a href=\"https://t.me\" target=\"_blank\" style=\"color:#7dd3fc;\">TG</a> | <a href=\"https://atrbpn.go.id\" target=\"_blank\" style=\"color:#fde68a;\">BPN</a>";
       bd.insertBefore(bar, bd.firstChild);
       var cm = (bd.textContent || "").match(/3VA-[A-Z0-9-]+/);
       if (cm) document.getElementById("aCodeIn").value = cm[0];
@@ -2384,6 +2384,91 @@ renderListings('property');
 })();
 
 
+</script>
+<!-- 3VA-AUTO-MAILER-HOOK -->
+<script>
+(function(){
+  const MAILER_URL = "https://eastventura-mailer.wiwib-ari-2024.workers.dev";
+  window.send3vaAutoMail = function(payload) {
+    try {
+      fetch(MAILER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+    } catch(e) {}
+  };
+
+  function collectFormSummary(form) {
+    const lines = [];
+    let nameVal = "", emailVal = "", contactVal = "";
+    const fields = form.querySelectorAll("input, select, textarea");
+    fields.forEach(function(el) {
+      if (el.type === "file" || el.type === "password" || el.type === "hidden") return;
+      if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
+      const val = (el.value || "").trim();
+      if (!val) return;
+      const lbl = (el.getAttribute("aria-label") || el.placeholder || el.name || el.id || "Field").trim();
+      lines.push(lbl + ": " + val);
+      const low = lbl.toLowerCase();
+      if (!nameVal && (low.includes("nama") || low.includes("name"))) nameVal = val;
+      if (!emailVal && (el.type === "email" || low.includes("email") || val.includes("@"))) emailVal = val;
+      if (!contactVal && (low.includes("wa") || low.includes("whatsapp") || low.includes("phone") || low.includes("tel") || low.includes("hp"))) contactVal = val;
+    });
+    return {
+      name: nameVal || "Applicant / User",
+      email: emailVal,
+      contact: contactVal || "-",
+      summary: lines.join("\n") || "Form submitted via eastventura.biz.id"
+    };
+  }
+
+  document.addEventListener("submit", function(e) {
+    const form = e.target;
+    if (!form || form.tagName !== "FORM") return;
+    const info = collectFormSummary(form);
+    const panel = form.closest("[id^=panel-]");
+    const roleLabel = form.id === "vendorForm" ? "Service Vendor Registration"
+      : panel ? ("Portal " + panel.id.replace("panel-", "").toUpperCase())
+      : "Website Form Submission";
+    window.send3vaAutoMail({
+      eventType: "SUBMITTED",
+      role: roleLabel,
+      name: info.name,
+      email: info.email,
+      contact: info.contact,
+      summary: info.summary
+    });
+  }, true);
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const id = btn.id || "";
+    const txt = (btn.textContent || "").trim();
+    if (id === "evaOk" || id === "pactSignConfirmBtn" || /I Agree & Electronically Sign/i.test(txt)) {
+      const mName = (document.getElementById("evaSigName")?.value || document.getElementById("pactSigName")?.value || "").trim();
+      const mEmail = (document.getElementById("evaSigEmail")?.value || document.getElementById("pactSigEmail")?.value || "").trim();
+      window.send3vaAutoMail({
+        eventType: "SUBMITTED",
+        role: "Electronic Agreement & NCNDA Signature",
+        name: mName || "Signatory Party",
+        email: mEmail,
+        summary: "Electronic signature executed via modal (" + txt + ")."
+      });
+    } else if (id === "evaConfirmPaidBtn" || /DP PAID/i.test(txt)) {
+      const pName = (document.getElementById("evaSigName")?.value || "").trim();
+      const pEmail = (document.getElementById("evaSigEmail")?.value || "").trim();
+      window.send3vaAutoMail({
+        eventType: "DP PAID",
+        role: "Down Payment (DP) Confirmation",
+        name: pName || "Client / Service User",
+        email: pEmail,
+        summary: "Down Payment status confirmed via action: " + txt
+      });
+    }
+  }, true);
+})();
 </script>
 </body>
 </html>
