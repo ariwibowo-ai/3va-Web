@@ -733,6 +733,8 @@ renderListings('property');
     if (el) el.style.fontSize = window.evaZoomLvl + "px";
   };
   window.open3va=function(role,price,cb,sel){
+    var vp = document.getElementById("panel-vendor");
+    if (vp && vp.style.display !== "none" && role === "service") role = "vendor";
     var p = Number(price) || 0;
     var r = p>3e9?0.04:(p>=1e9?0.05:0.06), pct = p>3e9?"4%":(p>=1e9?"5%":"6%");
     var dp = new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Math.round(p*r));
@@ -895,6 +897,14 @@ renderListings('property');
     pr.appendChild(wm);
   }
   window.open3vaBuyerCheckout = function(pctText, priceNum, assetCode) {
+    var evaTitle = (document.getElementById("evaT") || {}).textContent || "";
+    var vendorPanel = document.getElementById("panel-vendor");
+    var isVendorActive = /VENDOR/i.test(evaTitle) || (vendorPanel && vendorPanel.style.display !== "none");
+    if (isVendorActive) {
+      var mEl = document.getElementById("evaM");
+      if (mEl) mEl.style.display = "none";
+      return;
+    }
     var isSrv = /70%|service|3va-srv/i.test(String(pctText || "") + " " + String(assetCode || ""));
     var pr = document.getElementById("evaPr"), modal = document.getElementById("evaM"), okBtn = document.getElementById("evaOk");
     if (!pr || !modal) return;
