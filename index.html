@@ -768,11 +768,11 @@ renderListings('property');
         + cl("4. Reciprocal Force Majeure & Human Rights: Verified death, severe accident, or disaster waives DP forfeiture; legal heirs may continue or receive fair refund.", "4. Perlindungan Force Majeure & HAM Timbal Balik: Kematian, kecelakaan berat, atau bencana terverifikasi membebaskan hangus DP; ahli waris sah berhak melanjutkan atau menerima pengembalian adil.");
 
     var zoomBar = "<div class=\"eva-zm-bar\"><span style=\"font-size:10.5px;color:#64748b;margin-right:auto;\">Pinch / Adjust Text Size:</span><button type=\"button\" class=\"eva-zm-btn\" onclick=\"window.adj3vaZoom(-1)\">A−</button><button type=\"button\" class=\"eva-zm-btn\" onclick=\"window.adj3vaZoom(0)\">Reset</button><button type=\"button\" class=\"eva-zm-btn\" onclick=\"window.adj3vaZoom(1)\">A+</button></div>";
-    var plHtml = ((role==="service" || role==="vendor") && window.build3vaHumanPriceLockHTML) ? window.build3vaHumanPriceLockHTML(hasCode ? sel.code : "") : ""; var txt = plHtml + zoomBar + "<div id=\"evaClausesWrap\" class=\"eva-gr\" style=\"font-size:"+window.evaZoomLvl+"px\">" + clauses + "</div>";
+    var plHtml = (role==="service" && window.build3vaHumanPriceLockHTML) ? window.build3vaHumanPriceLockHTML(hasCode ? sel.code : "") : ""; var txt = plHtml + zoomBar + "<div id=\"evaClausesWrap\" class=\"eva-gr\" style=\"font-size:"+window.evaZoomLvl+"px\">" + clauses + "</div>";
 
     document.getElementById("evaT").textContent = role==="vendor" ? "SERVICE VENDOR PARTNERSHIP & NCNDA AGREEMENT" : role==="service" ? "SERVICE MILESTONE & NCNDA AGREEMENT (70/30)" : role==="owner" ? "OWNER BILINGUAL AGREEMENT" : (hasCode ? "BUYER DEAL AGREEMENT — "+sel.code+" ("+pct+" DP)" : "BUYER DIGITAL NCNDA & COMMITMENT");
     document.getElementById("evaB").innerHTML = "<div id=\"evaPr\" style=\"padding:10px;background:#fff\"><div style=\"display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px\"><div><b style=\"font-size:15px\">eastventura.biz.id — EASTVENTURA OFFICIAL AGREEMENT</b><br><small>Bilingual Electronic Consent ("+role.toUpperCase()+")</small></div><div>"+window.make3vaBarcodeSVG(docId)+"</div></div>"+txt+"<div style=\"background:#f1f5f9;padding:8px;font-size:11px;border-radius:4px\"><b>[✓] ELECTRONICALLY SIGNED (UU ITE &amp; UNCITRAL)</b> | ID: "+docId+" | "+new Date().toISOString()+"</div></div>";
-    document.getElementById("evaM").style.display="flex"; if(window.recalc3vaPriceLock) window.recalc3vaPriceLock(hasCode ? sel.code : "");
+    document.getElementById("evaM").style.display="flex"; if(role==="service" && window.recalc3vaPriceLock) window.recalc3vaPriceLock(hasCode ? sel.code : "");
     document.getElementById("evaOk").style.display="inline-block";
     document.getElementById("evaOk").onclick=function(){
       if(role==="service" && window.open3vaBuyerCheckout){
@@ -2388,9 +2388,17 @@ renderListings('property');
 <!-- 3VA-AUTO-MAILER-HOOK -->
 <script>
 (function(){
-  const MAILER_URL = "https://eastventura-mailer.wiwib-ari-2024.workers.dev";
+  const MAILER_URL = ["https://", "eastventura-mailer.", "wiwib-ari-2024.", "workers.dev"].join("");
+  let lastMailSig = "";
+  let lastMailTs = 0;
+
   window.send3vaAutoMail = function(payload) {
     try {
+      const sig = (payload.role || "") + "|" + (payload.name || "") + "|" + (payload.summary || "").slice(0, 120);
+      const now = Date.now();
+      if (sig === lastMailSig && (now - lastMailTs) < 4000) return;
+      lastMailSig = sig;
+      lastMailTs = now;
       fetch(MAILER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -2399,6 +2407,17 @@ renderListings('property');
     } catch(e) {}
   };
 
+  function getFieldLabel(el) {
+    const lblEl = el.closest("label");
+    if (lblEl) {
+      const clone = lblEl.cloneNode(true);
+      clone.querySelectorAll("input, select, textarea, small, .eva-code-tip").forEach(function(x){ x.remove(); });
+      const clean = (clone.textContent || "").replace(/\*/g, "").replace(/\s+/g, " ").trim();
+      if (clean) return clean;
+    }
+    return (el.getAttribute("aria-label") || el.placeholder || el.name || el.id || "Field").trim();
+  }
+
   function collectFormSummary(form) {
     const lines = [];
     let nameVal = "", emailVal = "", contactVal = "";
@@ -2406,21 +2425,44 @@ renderListings('property');
     fields.forEach(function(el) {
       if (el.type === "file" || el.type === "password" || el.type === "hidden") return;
       if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
-      const val = (el.value || "").trim();
+      if (el.closest("[style*=\"display:none\"]") || el.closest("[style*=\"display: none\"]")) return;
+      let val = (el.value || "").trim();
+      if (el.tagName === "SELECT" && el.selectedIndex >= 0) {
+        const optTxt = (el.options[el.selectedIndex].text || "").trim();
+        if (optTxt && val && optTxt !== val) val = optTxt + " (" + val + ")";
+        else if (optTxt) val = optTxt;
+      }
       if (!val) return;
-      const lbl = (el.getAttribute("aria-label") || el.placeholder || el.name || el.id || "Field").trim();
+      const lbl = getFieldLabel(el);
       lines.push(lbl + ": " + val);
       const low = lbl.toLowerCase();
-      if (!nameVal && (low.includes("nama") || low.includes("name"))) nameVal = val;
-      if (!emailVal && (el.type === "email" || low.includes("email") || val.includes("@"))) emailVal = val;
-      if (!contactVal && (low.includes("wa") || low.includes("whatsapp") || low.includes("phone") || low.includes("tel") || low.includes("hp"))) contactVal = val;
+      if (!nameVal && (low.includes("nama") || low.includes("name") || low.includes("pic"))) nameVal = val;
+      if (!emailVal && val.includes("@")) {
+        const m = val.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+        if (m) emailVal = m[0];
+      }
+      if (!contactVal && (low.includes("wa") || low.includes("whatsapp") || low.includes("phone") || low.includes("tel") || low.includes("hp") || low.includes("contact") || low.includes("email"))) {
+        contactVal = val;
+      }
     });
     return {
       name: nameVal || "Applicant / User",
       email: emailVal,
       contact: contactVal || "-",
-      summary: lines.join("\n") || "Form submitted via eastventura.biz.id"
+      summary: lines.join("\n") || "Submitted via eastventura.biz.id"
     };
+  }
+
+  function getActivePortalForm() {
+    const panels = ["panel-vendor", "panel-owner", "panel-buyer", "panel-service"];
+    for (let i = 0; i < panels.length; i++) {
+      const p = document.getElementById(panels[i]);
+      if (p && p.style.display !== "none") {
+        const f = p.querySelector("form");
+        if (f) return { panelId: panels[i], form: f };
+      }
+    }
+    return null;
   }
 
   document.addEventListener("submit", function(e) {
@@ -2430,7 +2472,7 @@ renderListings('property');
     const panel = form.closest("[id^=panel-]");
     const roleLabel = form.id === "vendorForm" ? "Service Vendor Registration"
       : panel ? ("Portal " + panel.id.replace("panel-", "").toUpperCase())
-      : "Website Form Submission";
+      : "Website Enquiry Form";
     window.send3vaAutoMail({
       eventType: "SUBMITTED",
       role: roleLabel,
@@ -2447,24 +2489,33 @@ renderListings('property');
     const id = btn.id || "";
     const txt = (btn.textContent || "").trim();
     if (id === "evaOk" || id === "pactSignConfirmBtn" || /I Agree & Electronically Sign/i.test(txt)) {
-      const mName = (document.getElementById("evaSigName")?.value || document.getElementById("pactSigName")?.value || "").trim();
-      const mEmail = (document.getElementById("evaSigEmail")?.value || document.getElementById("pactSigEmail")?.value || "").trim();
+      const active = getActivePortalForm();
+      const info = active ? collectFormSummary(active.form) : { name: "", email: "", contact: "-", summary: "" };
+      const mName = (document.getElementById("evaSigName")?.value || document.getElementById("pactSigName")?.value || info.name || "Signatory Party").trim();
+      const mEmail = (document.getElementById("evaSigEmail")?.value || document.getElementById("pactSigEmail")?.value || info.email || "").trim();
+      const docTitle = (document.getElementById("evaT")?.textContent || "Electronic Agreement").trim();
+      const roleLabel = active ? ("Portal " + active.panelId.replace("panel-", "").toUpperCase() + " (Signed)") : docTitle;
+      const fullSummary = (info.summary ? info.summary + "\n\n" : "") + "[Signed Agreement]: " + docTitle + " (" + txt + ")";
       window.send3vaAutoMail({
         eventType: "SUBMITTED",
-        role: "Electronic Agreement & NCNDA Signature",
-        name: mName || "Signatory Party",
+        role: roleLabel,
+        name: mName,
         email: mEmail,
-        summary: "Electronic signature executed via modal (" + txt + ")."
+        contact: info.contact || mEmail || "-",
+        summary: fullSummary
       });
     } else if (id === "evaConfirmPaidBtn" || /DP PAID/i.test(txt)) {
-      const pName = (document.getElementById("evaSigName")?.value || "").trim();
-      const pEmail = (document.getElementById("evaSigEmail")?.value || "").trim();
+      const active = getActivePortalForm();
+      const info = active ? collectFormSummary(active.form) : { name: "", email: "", contact: "-", summary: "" };
+      const pName = (document.getElementById("evaSigName")?.value || info.name || "Client / Service User").trim();
+      const pEmail = (document.getElementById("evaSigEmail")?.value || info.email || "").trim();
       window.send3vaAutoMail({
         eventType: "DP PAID",
         role: "Down Payment (DP) Confirmation",
-        name: pName || "Client / Service User",
+        name: pName,
         email: pEmail,
-        summary: "Down Payment status confirmed via action: " + txt
+        contact: info.contact || pEmail || "-",
+        summary: "Down Payment status confirmed via action: " + txt + (info.summary ? "\n\n" + info.summary : "")
       });
     }
   }, true);
