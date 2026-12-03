@@ -219,7 +219,7 @@
 <div class="feature-panel"><h3>Member Pathways</h3><p>Select your primary role in the Member Portal to access tailored requirements.</p><div class="feature-list"><div>Direct Owner & Developer</div><div>Authorized Seller & Auction</div><div>Direct & Authorized Buyer</div><div>Corporate & Private Service User</div></div></div></div></section>
 
 <section class="section tint" id="contact"><div class="wrap two-col"><div><div class="eyebrow">Start a conversation</div><h2>Tell us what you are looking for.</h2><p>Send an enquiry about buying, selling, developer marketing partnership, legal curation, renovation or maintenance.</p><p><strong>Business area</strong><br>Lombok · Nusa Tenggara · Bali</p><div style="margin-top:12px;padding:12px 14px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);font-size:13.5px;line-height:1.6;"><strong>Official Business Desk</strong><br>Email: <a href="mailto:contact@eastventura.biz.id" style="color:var(--green);font-weight:700;text-decoration:underline;">contact@eastventura.biz.id</a><br>WhatsApp: <a href="https://wa.me/6281237079929" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;text-decoration:underline;">+62 812-3707-9929</a><br><span class="small">General enquiries, owner curation &amp; initial consultation desk.</span></div></div>
-<form class="form" onsubmit="demoSubmit(event)"><label>Your name<input required placeholder="Full name"></label><label>Email or WhatsApp<input required placeholder="Contact information"></label><label>I'm interested in<select><option>Buying land / property</option><option>Selling land / property / developer project</option><option>Property services (Legal / Renovation / Maintenance)</option><option>Become a member / agent</option></select></label><label>Message<textarea placeholder="Tell us briefly about your needs"></textarea></label><button class="btn" type="submit">Prepare enquiry</button><div id="formMessage" class="small"></div></form>
+<form class="form" onsubmit="demoSubmit(event)"><label>Your name<input required placeholder="Full name"></label><div class="form-row"><label>Active Email *<input type="email" required placeholder="name@domain.com"></label><label>Active WhatsApp Number *<input type="tel" required placeholder="+62 812-..."></label></div><label>I'm interested in<select><option>Buying land / property</option><option>Selling land / property / developer project</option><option>Property services (Legal / Renovation / Maintenance)</option><option>Become a member / agent</option></select></label><label>Message<textarea placeholder="Tell us briefly about your needs"></textarea></label><button class="btn" type="submit">Prepare enquiry</button><div id="formMessage" class="small"></div></form>
 </div></section>
 </main>
 
@@ -367,8 +367,12 @@
 <label>Document Verification Channel (UU PDP Compliant) *<input value="Direct via contact@eastventura.biz.id / WA Desk" readonly style="background:#f8fafc;color:#162b22;font-weight:600;"></label>
 </div>
 <div class="form-row" style="margin-top:10px">
-<label>Registered Owner / Institution Name *<input placeholder="As stated on legal document"></label>
+<label>Registered Owner / Institution Name *<input id="ownerPicName" required placeholder="As stated on legal document"></label>
 <label>Private Pin-Point Coordinates / Maps Link *<input placeholder="Admin database only (Hidden from public)"></label>
+</div>
+<div class="form-row" style="margin-top:10px">
+<label>Active Email *<input type="email" id="ownerEmail" required placeholder="owner@domain.com"></label>
+<label>Active WhatsApp Number *<input type="tel" id="ownerWa" required placeholder="+62 812-..."></label>
 </div>
 <label style="margin-top:10px">Upload Watermarked Certificate / Site Plan / POA (PDF/JPG)<input type="file"></label>
 <div style="margin-top:14px;display:flex;justify-content:space-between">
@@ -406,7 +410,8 @@
 <label>KYC Verification Method (UU PDP Compliant) *<input value="Verified privately via Official WA / Email Desk" readonly style="background:#f8fafc;color:#162b22;font-weight:600;"></label>
 </div>
 <div class="form-row">
-<label>Active WhatsApp / Email *<input required placeholder="+62... or email"></label>
+<label>Active Email *<input type="email" id="buyerEmail" required placeholder="buyer@domain.com"></label>
+<label>Active WhatsApp Number *<input type="tel" id="buyerWa" required placeholder="+62 812-..."></label>
 <label>Preferred Region & Budget<input placeholder="e.g. Lombok · IDR 1B – 3B"></label>
 </div>
 <div class="box-private">
@@ -468,10 +473,13 @@ To protect asset owners and EASTVENTURA (eastventura.biz.id &amp; affiliated pla
 </div>
 <div class="form-row" style="margin-top:10px">
 <label>PIC / Expert Full Name *<input id="vendorPicName" required placeholder="Your full name"></label>
-<label>WhatsApp / Official Email *<input id="vendorContact" required placeholder="+62... / email@domain.com"></label>
+<label>Active Email *<input type="email" id="vendorEmail" required placeholder="expert@domain.com"></label>
+<label>Active WhatsApp Number *<input type="tel" id="vendorWa" required placeholder="+62 812-..."></label>
 </div>
 <label style="margin-top:10px">Technical Scope, Tools &amp; Certifications *<textarea id="vendorScope" required placeholder="Describe your technical expertise, equipment capacity, or completed projects in Eastern Indonesia..."></textarea></label>
 <label style="margin-top:10px">Upload Portfolio / Certificate / Company Profile Photo<input type="file" id="vendorPhoto" accept="image/*"></label>
+<div class="box-private" style="margin-top:10px"><strong>🔒 Private KYC &amp; Credential Curation (UU PDP No. 27/2022 Zero-Storage Policy):</strong><br>For your data security, do <strong>not</strong> upload KTP, NPWP, or Passport files on this public web form. Upon submitting this registration, you will immediately receive an official confirmation email from <strong>author@eastventura.biz.id</strong> containing private instructions to submit your identity verification (KTP/NPWP for Indonesian specialists or Passport/KITAS for foreign experts) alongside your competency certificates for closed curation.</div>
+<label class="check-item" style="margin-top:8px"><input type="checkbox" id="vendorKycConsent" required> <strong>I consent to EASTVENTURA’s closed KYC &amp; competency verification protocol and agree to submit authentic identity &amp; certification documents privately via author@eastventura.biz.id.</strong></label>
 <label class="check-item" style="margin-top:10px"><input type="checkbox" id="vendorAgree" required> <strong>I confirm my credentials are authentic and agree to eastventura.biz.id’s 70% DP / 30% Completion Milestone Payment Terms, K3 Safety Standards &amp; Anti-Bypass Clause.</strong></label>
 <button type="submit" class="btn gold" style="margin-top:12px">Sign 70/30 Vendor Agreement &amp; Publish Profile</button>
 </form>
@@ -519,7 +527,8 @@ To protect asset owners and EASTVENTURA (eastventura.biz.id &amp; affiliated pla
 </div>
 <div class="form-row">
 <label>Contact Person Name *<input required placeholder="Your full name"></label>
-<label>Corporate Email / WhatsApp *<input required placeholder="Contact details"></label>
+<label>Active Email *<input type="email" id="srvEmail" required placeholder="client@domain.com"></label>
+<label>Active WhatsApp Number *<input type="tel" id="srvWa" required placeholder="+62 812-..."></label>
 </div>
 <label>Scope Description & Location (Regency)<textarea placeholder="Briefly describe building size, legal document needs, or maintenance scope..."></textarea></label>
 <div class="box-info"><strong>Commitment Policy:</strong> Initial online consultation is complimentary. On-site technical inspections carry a deductible commitment fee (IDR 250,000 – 500,000), 100% credited toward your final project invoice.</div>
@@ -1173,8 +1182,11 @@ renderListings('property');
     if (!box) { box = document.createElement('div'); box.id = 'liveVendorDirectory'; box.style.marginTop = '26px'; srvWrap.appendChild(box); }
     const vendors = JSON.parse(localStorage.getItem(LS_VENDORS) || '[]');
     if (!vendors.length) { box.innerHTML = ''; return; }
-    box.innerHTML = '<h3 style="margin-bottom:12px">Verified Human Experts (' + vendors.length + ')</h3><div class="service-grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px">' +
-      vendors.map(v => '<div class="service" style="background:#fff"><img src="' + v.img + '" style="width:100%;height:140px;object-fit:cover;border-radius:6px;margin-bottom:10px"><div class="num">' + v.code + ' · ' + v.role + ' · ' + v.region + '</div><h3>' + v.displayName + '</h3><p style="font-size:13px"><strong>' + v.category + '</strong> (' + v.tier + ')<br>' + v.scope + '</p><div class="fee">' + v.tariff + ' (' + v.basis + ')</div></div>').join('') + '</div>';
+    box.innerHTML = '<h3 style="margin-bottom:12px">Verified Human Experts &amp; Corporate Vendors (' + vendors.length + ')</h3><div class="service-grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px">' +
+      vendors.map(v => {
+        const jCode = v.jobCode || (v.role === 'Corporate Vendor' ? '3VA-CV' : '3VA-XP');
+        return '<div class="service" style="background:#fff"><img src="' + v.img + '" style="width:100%;height:140px;object-fit:cover;border-radius:6px;margin-bottom:10px"><div class="eva-srv-badge-wrap" style="margin-bottom:6px"><span class="eva-pill-badge" style="cursor:default"><span>' + v.code + ' · ' + jCode + '</span></span><span class="eva-verified-tag">' + v.region + '</span></div><div class="num" style="color:var(--green);font-weight:700">' + v.role + ' · ' + v.category + '</div><h3>' + v.displayName + '</h3><p style="font-size:13px"><strong>Tier:</strong> ' + v.tier + '<br>' + v.scope + '</p><div class="fee">' + v.tariff + ' (' + v.basis + ')</div></div>';
+      }).join('') + '</div>';
   }
   function bindForms() {
     const vf = document.getElementById('vendorForm');
@@ -1189,8 +1201,12 @@ renderListings('property');
         const vendors = JSON.parse(localStorage.getItem(LS_VENDORS) || '[]');
         const code = (role === 'Corporate Vendor' ? '3VA-VC' : '3VA-VE') + (101 + vendors.length);
         const pic = document.getElementById('vendorPicName').value.trim();
+        const selectedCat = document.getElementById('vendorCategory').value;
+        const jobCodeEl = document.getElementById('vendorJobCode');
+        const detectedJobCode = (jobCodeEl && jobCodeEl.value) ? jobCodeEl.value.trim() : (selectedCat.match(/3VA-(?:XP|CV|SRV)-\d+/i)?.[0] || (role === 'Corporate Vendor' ? '3VA-CV-GEN' : '3VA-XP-GEN'));
         vendors.unshift({
           code, role,
+          jobCode: detectedJobCode,
           displayName: role === 'Corporate Vendor' ? comp + ' (PIC: ' + pic + ')' : pic,
           category: document.getElementById('vendorCategory').value,
           region: document.getElementById('vendorRegion').value,
@@ -2455,10 +2471,23 @@ renderListings('property');
         contactVal = val;
       }
     });
+    const waEl = form.querySelector('input[type="tel"], #ownerWa, #buyerWa, #vendorWa, #srvWa');
+    const emEl = form.querySelector('input[type="email"], #ownerEmail, #buyerEmail, #vendorEmail, #srvEmail');
+    const jcEl = form.querySelector('#vendorJobCode, #srvJobCode');
+    const catEl = form.querySelector('#vendorCategory, #assetCat');
+    const trfEl = form.querySelector('#vendorTariff, #inPrice');
+    const finalEmail = (emEl && emEl.value.trim()) ? emEl.value.trim().toLowerCase() : emailVal;
+    const finalWa = (waEl && waEl.value.trim()) ? waEl.value.trim() : contactVal;
+    const rawJc = (jcEl && jcEl.value) ? jcEl.value.trim() : ((catEl && catEl.value) || "");
+    const jm = rawJc.match(/3VA-[A-Z0-9\-]+/i);
     return {
       name: nameVal || "Applicant / User",
-      email: emailVal,
-      contact: contactVal || "-",
+      email: finalEmail || "",
+      whatsapp: finalWa || "-",
+      contact: (finalWa && finalEmail) ? (finalWa + " | " + finalEmail) : (finalWa || finalEmail || "-"),
+      jobCode: jm ? jm[0].toUpperCase() : "-",
+      serviceCategory: (catEl && catEl.value) ? catEl.value.trim() : "-",
+      tariff: (trfEl && trfEl.value) ? trfEl.value.trim() : "-",
       summary: lines.join("\n") || "Submitted via eastventura.biz.id"
     };
   }
@@ -2483,12 +2512,19 @@ renderListings('property');
     const roleLabel = form.id === "vendorForm" ? "Service Vendor Registration"
       : panel ? ("Portal " + panel.id.replace("panel-", "").toUpperCase())
       : "Website Enquiry Form";
+    const isVendorOrExpert = (form.id === "vendorForm") || /vendor|expert/i.test(roleLabel);
+    const subRole = document.getElementById("vendorRole")?.value || roleLabel;
     window.send3vaAutoMail({
       eventType: "SUBMITTED",
-      role: roleLabel,
+      role: form.id === "vendorForm" ? ("Service Vendor — " + subRole) : roleLabel,
       name: info.name,
       email: info.email,
+      whatsapp: info.whatsapp,
       contact: info.contact,
+      jobCode: info.jobCode,
+      serviceCategory: info.serviceCategory,
+      tariff: info.tariff,
+      kycRequired: isVendorOrExpert,
       summary: info.summary
     });
   }, true);

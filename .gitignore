@@ -4,3 +4,7 @@
 Thumbs.db
 backup/
 .author_hash
+
+_backup_sesi12/
+*.bak_*
+patch_s12.py
