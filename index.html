@@ -2542,12 +2542,18 @@ renderListings('property');
       const docTitle = (document.getElementById("evaT")?.textContent || "Electronic Agreement").trim();
       const roleLabel = active ? ("Portal " + active.panelId.replace("panel-", "").toUpperCase() + " (Signed)") : docTitle;
       const fullSummary = (info.summary ? info.summary + "\n\n" : "") + "[Signed Agreement]: " + docTitle + " (" + txt + ")";
+      const isVend = (active && active.panelId === "panel-vendor") || /vendor|expert/i.test(roleLabel + " " + docTitle);
       window.send3vaAutoMail({
         eventType: "SUBMITTED",
         role: roleLabel,
         name: mName,
         email: mEmail,
+        whatsapp: info.whatsapp || "-",
         contact: info.contact || mEmail || "-",
+        jobCode: info.jobCode || "-",
+        serviceCategory: info.serviceCategory || "-",
+        tariff: info.tariff || "-",
+        kycRequired: isVend,
         summary: fullSummary
       });
     } else if (id === "evaConfirmPaidBtn" || /DP PAID/i.test(txt)) {
