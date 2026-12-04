@@ -796,9 +796,36 @@ renderListings('property');
 
     document.getElementById("evaT").textContent = role==="vendor" ? "SERVICE VENDOR PARTNERSHIP & NCNDA AGREEMENT" : role==="service" ? "SERVICE MILESTONE & NCNDA AGREEMENT (70/30)" : role==="owner" ? "OWNER BILINGUAL AGREEMENT" : (hasCode ? "BUYER DEAL AGREEMENT — "+sel.code+" ("+pct+" DP)" : "BUYER DIGITAL NCNDA & COMMITMENT");
     document.getElementById("evaB").innerHTML = "<div id=\"evaPr\" style=\"padding:10px;background:#fff\"><div style=\"display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px\"><div><b style=\"font-size:15px\">eastventura.biz.id — EASTVENTURA OFFICIAL AGREEMENT</b><br><small>Bilingual Electronic Consent ("+role.toUpperCase()+")</small></div><div>"+window.make3vaBarcodeSVG(docId)+"</div></div>"+txt+"<div style=\"background:#f1f5f9;padding:8px;font-size:11px;border-radius:4px\"><b>[✓] ELECTRONICALLY SIGNED (UU ITE &amp; UNCITRAL)</b> | ID: "+docId+" | "+new Date().toISOString()+"</div></div>";
+    var vRoleEl = document.getElementById("vendorRole");
+    var vTariffEl = document.getElementById("vendorTariff");
+    var vCatEl = document.getElementById("vendorCategory");
+    var sCatEl = document.getElementById("srvUserCategory") || document.querySelector("#panel-service select:not(#srvRole)");
+    var realRole = (vRoleEl && vRoleEl.value) ? vRoleEl.value : "Human Expert";
+    var realCat = (hasCode && sel.code) ? sel.code : ((vCatEl && vCatEl.value) || (sCatEl && sCatEl.value) || "General Service");
+    var realPrice = p || window._s14ActiveTariff || (vTariffEl ? (parseInt(String(vTariffEl.value).replace(/[^0-9]/g, ""), 10) || 0) : 0);
+    if (realPrice > 0) p = realPrice;
+    var evaBEl = document.getElementById("evaB");
+    if (evaBEl && (role==="service" || role==="vendor")) {
+      if (/corporate|pt|cv/i.test(realRole)) {
+        evaBEl.innerHTML = evaBEl.innerHTML.replace(/Human Expert/g, "Corporate Vendor (PT/CV)");
+      }
+      var pFmt = p > 0 ? ("IDR " + Math.round(p).toLocaleString("en-US") + " (70% DP: IDR " + Math.round(p*0.7).toLocaleString("en-US") + ")") : "As Quoted";
+      var bar = document.createElement("div");
+      bar.style.cssText = "background:#f0fdf4;border:1px solid #16a34a;border-radius:6px;padding:7px 10px;margin:8px 0;font-size:11.5px;color:#14532d;font-weight:700;";
+      bar.textContent = "Role: " + realRole + " | Service: " + realCat + " | Agreed Tariff: " + pFmt;
+      var prEl = document.getElementById("evaPr");
+      if (prEl && prEl.children[1]) prEl.insertBefore(bar, prEl.children[1]);
+    }
     document.getElementById("evaM").style.display="flex"; if(role==="service" && window.recalc3vaPriceLock) window.recalc3vaPriceLock(hasCode ? sel.code : "");
-    document.getElementById("evaOk").style.display="inline-block";
-    document.getElementById("evaOk").onclick=function(){
+    var okBtn = document.getElementById("evaOk");
+    okBtn.disabled = false;
+    okBtn.textContent = "✓ I Agree & Electronically Sign";
+    okBtn.style.display="inline-block";
+    okBtn.onclick=function(){
+      if (okBtn.disabled) return;
+      okBtn.disabled = true;
+      okBtn.textContent = "✓ SIGNED & LOCKED";
+      alert("✅ STATUS: SUBMITTED & ELECTRONICALLY SIGNED\n\nDocument ID: " + docId + "\nStatus: CHECKOUT READY (70% DP / Manual Transfer)\n\nPlease check your Inbox & Spam/Junk folder for confirmation from author@eastventura.biz.id.");
       if(role==="service" && window.open3vaBuyerCheckout){
         window.open3vaBuyerCheckout("70% (Service Milestone)", p, hasCode ? sel.code : "3VA-SRV");
         if(cb)cb();
@@ -1875,6 +1902,16 @@ renderListings('property');
   };
 
   
+  document.addEventListener('click', function(e) {
+    const el = e.target && e.target.closest('button, a, .navbtn');
+    if (el && /member\s*login/i.test((el.textContent || '').trim())) {
+      e.preventDefault(); e.stopPropagation();
+      const nav = document.getElementById('navlinks');
+      if (nav) { nav.classList.remove('open', 'active', 'show'); if (window.innerWidth <= 768) nav.style.display = ''; }
+      const lm = document.getElementById('loginModal');
+      if (lm) { if (typeof window.openModal === 'function') window.openModal('loginModal'); else { lm.style.display = 'flex'; lm.classList.add('open'); } }
+    }
+  }, true);
   function fixMobileMemberLogin() {
     document.querySelectorAll('.navbtn, a, button').forEach(el => {
       if (/member\s*login/i.test(el.textContent || '') && !el.dataset.mobFixed) {
@@ -1890,11 +1927,23 @@ renderListings('property');
     });
   }
   window.openBilingualIntegrityPact = function(opts) {
+    const vTariffEl = document.getElementById('vendorTariff');
+    const vCatEl = document.getElementById('vendorCategory');
+    const sCatEl = document.getElementById('srvUserCategory') || document.querySelector('#panel-service select:not(#srvRole)');
+    const rawVal = (opts && opts.numericTariff) || (vTariffEl && vTariffEl.value) || '';
+    const numVal = parseInt(String(rawVal).replace(/[^0-9]/g, ''), 10) || 4000000;
+    const fmt = (n) => 'IDR ' + Math.round(n).toLocaleString('en-US');
+    const agVal = Math.round(numVal * 0.12);
+    const dp70 = Math.round(numVal * 0.70);
+    const bal30 = numVal - dp70;
+    const activeCode = (vCatEl && vCatEl.value) || (sCatEl && sCatEl.value) || '3VA-SRV-04';
     const data = Object.assign({
-      code: '3VA-SRV-04', grossFee: 'IDR 4,000,000',
-      agencyFee: 'IDR 480,000 (12% Paid Separately by Service User)',
-      netPay: 'IDR 4,000,000 (or IDR 3,730,000 after voluntary BPJS + IDR 200k admin)'
+      code: activeCode,
+      grossFee: fmt(numVal),
+      agencyFee: fmt(agVal) + ' (12% Paid Separately by Service User)',
+      netPay: fmt(numVal) + ' (70% DP: ' + fmt(dp70) + ' | 30% BAST: ' + fmt(bal30) + ')'
     }, opts || {});
+    window._s14ActiveTariff = numVal;
     let modal = document.getElementById('evaBilingualPactModal');
     if (modal) modal.remove();
     modal = document.createElement('div'); modal.id = 'evaBilingualPactModal';
@@ -1931,11 +1980,15 @@ renderListings('property');
         alert('Please check all 3 mandatory bilingual clauses before signing.');
         return;
       }
+      e.target.disabled = true;
+      e.target.textContent = '✓ SIGNED & LOCKED';
       const vhash = modal.dataset.vhash || '3VA-VERIFIED';
       const vcode = modal.dataset.vcode || '3VA-SRV';
+      const vprice = window._s14ActiveTariff || 0;
       modal.remove();
+      alert('✅ STATUS: SUBMITTED · CHECKOUT READY\n\nIntegrity Pact ID: ' + vhash + '\nService: ' + vcode + (vprice > 0 ? ('\nAgreed Tariff: IDR ' + vprice.toLocaleString('en-US')) : '') + '\n\nProceeding to Official Agreement & Checkout...');
       if (typeof window.open3va === "function") {
-        window.open3va("service", 0, null, { code: vcode });
+        window.open3va("service", vprice, null, { code: vcode });
       }
     }
   });
