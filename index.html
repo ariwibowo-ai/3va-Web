@@ -683,14 +683,14 @@ function submitOwner(e){
 e.preventDefault();
 let msg = document.getElementById('roleMessage');
 msg.style.display='block';
-msg.innerHTML='<strong>Submission Received — Pending ATR/BPN Verification</strong><br>Your listing dossier has been recorded for official Sentuh Tanahku / BHUMI validation. For expedited document verification, forward watermarked copies to <b>contact@eastventura.biz.id</b> or WhatsApp <b>+62 812-3707-9929</b>.';
+msg.innerHTML='<strong>Submission Received — Pending ATR/BPN Verification</strong><br>Your listing dossier has been recorded for official Sentuh Tanahku / BHUMI validation. For expedited document verification, forward watermarked copies to <b>contact@eastventura.biz.id</b> or WhatsApp <b>+62 812-3707-9929</b>.<br><span style='display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;'><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
 }
 
 function submitSimple(e, label){
 e.preventDefault();
 let msg = document.getElementById('roleMessage');
 msg.style.display='block';
-msg.innerHTML='<strong>'+label+' Confirmed!</strong><br>Your submission is logged and routed to the EASTVENTURA Administration Desk (<b>contact@eastventura.biz.id</b> / WhatsApp <b>+62 812-3707-9929</b>) for verification.';
+msg.innerHTML='<strong>'+label+' Confirmed!</strong><br>Your submission is logged and routed to the EASTVENTURA Administration Desk (<b>contact@eastventura.biz.id</b> / WhatsApp <b>+62 812-3707-9929</b>) for verification.<br><span style='display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;'><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
 }
 
 function demoSubmit(e){
@@ -704,7 +704,7 @@ var waText = encodeURIComponent("Halo EASTVENTURA,\n\nName: " + nm + "\nContact:
 var waUrl = "https://wa.me/6281237079929?text=" + waText;
 var box = document.getElementById("formMessage");
 box.style.marginTop = "10px";
-box.innerHTML = "<strong>Enquiry Ready!</strong> Choose your preferred channel:<br>• <a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--green);font-weight:700;text-decoration:underline;\">Send via WhatsApp (+62 812-3707-9929)</a><br>• <a href=\"" + mailUrl + "\" style=\"color:var(--green);font-weight:700;text-decoration:underline;\">Send via Email (contact@eastventura.biz.id)</a>";
+box.innerHTML = "<strong>Enquiry Ready!</strong> Choose your preferred channel:<br>• <a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--green);font-weight:700;text-decoration:underline;\">Send via WhatsApp (+62 812-3707-9929)</a><br>• <a href=\"" + mailUrl + "\" style=\"color:var(--green);font-weight:700;text-decoration:underline;\">Send via Email (contact@eastventura.biz.id)</a><br><span style=\'display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;\'><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>";
 }
 
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -1218,7 +1218,7 @@ renderListings('property');
         });
         localStorage.setItem(LS_VENDORS, JSON.stringify(vendors));
         renderVendors(); vf.reset(); document.getElementById('vendorTariff').dataset.edited = ''; syncVendorForm();
-        alert('Published! ' + code + ' is now live in the eastventura.biz.id Service Vendor Directory.');
+        alert('Published! ' + code + ' is now live in the eastventura.biz.id Service Vendor Directory.\n\nEMAIL NOTICE: Please check your Inbox or Spam/Junk folder for your Reference Code and Closed KYC Dossier instructions.');
         document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
       });
     }
