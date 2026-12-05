@@ -1247,7 +1247,6 @@ renderListings('property');
         const comp = document.getElementById('vendorCompanyName')?.value.trim();
         const lic = document.getElementById('vendorLicenseNo')?.value.trim();
         if (role === 'Corporate Vendor' && (!comp || !lic)) return alert('Corporate Vendor requires Company Name (PT/CV) and NIB/SBUJK License Number.');
-        const executeVendorPublish = async () => {
         const vendors = JSON.parse(localStorage.getItem(LS_VENDORS) || '[]');
         const code = (role === 'Corporate Vendor' ? '3VA-VC' : '3VA-VE') + (101 + vendors.length);
         const pic = document.getElementById('vendorPicName').value.trim();
@@ -1271,16 +1270,9 @@ renderListings('property');
         localStorage.setItem(LS_VENDORS, JSON.stringify(vendors));
         renderVendors(); vf.reset(); document.getElementById('vendorTariff').dataset.edited = ''; syncVendorForm();
         if (typeof closeModal === 'function') closeModal('loginModal');
-        const pactId = window._lastSignedPactId || ('3VA-PACT-' + Date.now().toString(36).toUpperCase());
-        alert('🎉 Thank you, now you are our member!\nTerima kasih, kini Anda resmi menjadi anggota kemitraan EASTVENTURA!\n\nVendor Reference Code: ' + code + '\n70/30 Agreement ID: ' + pactId + '\nStatus: PUBLISHED LIVE in Service Vendor Directory\n\nEMAIL NOTICE: Please check your Inbox or Spam/Junk folder for your Reference Code and Closed KYC Dossier instructions.');
+        alert('Published! ' + code + ' is now live in the eastventura.biz.id Service Vendor Directory.\n\nEMAIL NOTICE: Please check your Inbox or Spam/Junk folder for your Reference Code and Closed KYC Dossier instructions.');
         setTimeout(() => { (document.getElementById('liveVendorDirectory') || document.getElementById('services'))?.scrollIntoView({ behavior: 'smooth' }); }, 150);
       });
-        };
-        if (typeof window.openBilingualIntegrityPact === 'function') {
-          const selCat = document.getElementById('vendorCategory')?.value || '3VA-SRV';
-          const rawTariff = (document.getElementById('vendorTariff')?.value || '0').replace(/[^0-9]/g, '');
-          window.openBilingualIntegrityPact({ code: selCat.split(' ')[0], partyRole: role + ' (70/30 Partner)', price: Number(rawTariff) || 0 }, executeVendorPublish);
-        } else { await executeVendorPublish(); }
     }
     const of = document.querySelector('#panel-owner form');
     if (of && !of.dataset.liveOwnerBound) {
@@ -1959,13 +1951,10 @@ renderListings('property');
       const vcode = modal.dataset.vcode || '3VA-SRV';
       const vprice = window._s14ActiveTariff || 0;
       modal.remove();
-      window._lastSignedPactId = vhash;
+      alert('✅ STATUS: SUBMITTED · CHECKOUT READY\n\nIntegrity Pact ID: ' + vhash + '\nService: ' + vcode + (vprice > 0 ? ('\nAgreed Tariff: IDR ' + vprice.toLocaleString('en-US')) : '') + '\n\nProceeding to Official Agreement & Checkout...');
       const cb = window._evaPactOnConfirm; window._evaPactOnConfirm = null;
       if (typeof cb === "function") { cb(); }
-      else {
-        alert('🎉 Thank you, now you are our member!\nTerima kasih, kini Anda resmi menjadi anggota EASTVENTURA!\n\nIntegrity Pact ID: ' + vhash + '\nService / Reference: ' + vcode + (vprice > 0 ? ('\nAgreed Tariff: IDR ' + vprice.toLocaleString('en-US')) : '') + '\n\nProceeding to Official Agreement & Checkout...');
-        if (typeof window.open3va === "function") { window.open3va("service", vprice, null, { code: vcode }); }
-      }
+      else if (typeof window.open3va === "function") { window.open3va("service", vprice, null, { code: vcode }); }
     }
   });
 
