@@ -696,14 +696,14 @@ function submitOwner(e){
 e.preventDefault();
 let msg = document.getElementById('roleMessage');
 msg.style.display='block';
-msg.innerHTML='<strong>Submission Received — Pending ATR/BPN Verification</strong><br>Your listing dossier has been recorded for official Sentuh Tanahku / BHUMI validation. For expedited document verification, forward watermarked copies to <b>contact@eastventura.biz.id</b> or WhatsApp <b>+62 812-3707-9929</b>.<br><span style='display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;'><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
+msg.innerHTML='<strong>Submission Received — Pending ATR/BPN Verification</strong><br>Your listing dossier has been recorded for official Sentuh Tanahku / BHUMI validation. For expedited document verification, forward watermarked copies to <b>contact@eastventura.biz.id</b> or WhatsApp <b>+62 812-3707-9929</b>.<br><span style="display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;"><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
 }
 
 function submitSimple(e, label){
 e.preventDefault();
 let msg = document.getElementById('roleMessage');
 msg.style.display='block';
-msg.innerHTML='<strong>'+label+' Confirmed!</strong><br>Your submission is logged and routed to the EASTVENTURA Administration Desk (<b>contact@eastventura.biz.id</b> / WhatsApp <b>+62 812-3707-9929</b>) for verification.<br><span style='display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;'><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
+msg.innerHTML='<strong>'+label+' Confirmed!</strong><br>Your submission is logged and routed to the EASTVENTURA Administration Desk (<b>contact@eastventura.biz.id</b> / WhatsApp <b>+62 812-3707-9929</b>) for verification.<br><span style="display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;"><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
 }
 
 function demoSubmit(e){
@@ -733,13 +733,7 @@ renderListings('property');
   var st=document.createElement("style");
   st.textContent=".eva-ov{display:none;position:fixed;inset:0;background:rgba(10,15,25,.88);z-index:999999;align-items:center;justify-content:center;padding:16px;font-family:sans-serif}.eva-bx{background:#fff;color:#0f172a;width:100%;max-width:850px;max-height:92vh;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}.eva-hd{background:#1e3a2f;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.eva-bd{padding:18px;overflow-y:auto;font-size:12px;line-height:1.5}.eva-gr{display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #cbd5e1;padding-bottom:10px;margin-bottom:10px;touch-action:pan-x pan-y pinch-zoom}.eva-cl{padding-bottom:8px;border-bottom:1px dashed #cbd5e1}.eva-cl:last-child{border-bottom:none;padding-bottom:0}.eva-en{font-size:1em;font-weight:500;color:#0f172a;line-height:1.45;padding-bottom:4px;border-bottom:1px solid #64748b;margin-bottom:4px}.eva-id{font-size:0.88em;font-style:italic;color:#334155;line-height:1.4}.eva-zm-bar{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:8px}.eva-zm-btn{background:#e2e8f0;color:#0f172a;border:1px solid #94a3b8;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer}@media print{.eva-zm-bar{display:none !important}}.eva-ft{background:#f8fafc;padding:12px 20px;display:flex;justify-content:space-between;gap:8px}.eva-bt{padding:9px 14px;border-radius:6px;font-weight:700;cursor:pointer;border:none;font-size:12px}.bt-ok{background:#1e3a2f;color:#fff}.bt-pdf{background:#1d4ed8;color:#fff}.eva-err{border:2px solid #dc2626 !important;background-color:#fef2f2 !important}";
   document.head.appendChild(st);
-  setInterval(function(){
-    document.querySelectorAll("div").forEach(function(d){
-      if((d.textContent.indexOf("Below IDR 1 Billion: 3%")!==-1 || d.textContent.indexOf("eastventura.biz.id Verified Direct Owner Listing")!==-1) && d.textContent.length<300){
-        d.style.setProperty("display","none","important");
-      }
-    });
-  }, 150);
+  /* S15: #commissionBox preserved */
   window.make3vaBarcodeSVG=function(code){
     var bars="",x=4;
     for(var i=0;i<code.length;i++){var v=code.charCodeAt(i),w1=(v%3)+1,w2=((v>>2)%2)+1;bars+='<rect x="'+x+'" y="4" width="'+w1+'" height="36" fill="#0f172a"/>';x+=w1+2;bars+='<rect x="'+x+'" y="4" width="'+w2+'" height="36" fill="#0f172a"/>';x+=w2+2;}
@@ -894,12 +888,23 @@ renderListings('property');
 
     if(t.indexOf("submit for bpn")!==-1 || t.indexOf("submit listing")!==-1){
       e.preventDefault(); e.stopImmediatePropagation();
-      open3va("owner",0,function(){b.dataset.ok="1";b.click();});
+      open3va("owner",0,function(){b.dataset.ok="1";b.click();setTimeout(function(){delete b.dataset.ok;},200);});
     } else if(t.indexOf("vendor agreement")!==-1 || t.indexOf("service quotation")!==-1){
       e.preventDefault(); e.stopImmediatePropagation();
-      var vSel = document.querySelector("#panel-vendor select#vendorCategory, #panel-service select");
-      var vCode = vSel && vSel.value ? vSel.value : "3VA-SRV";
-      open3va("vendor",0,function(){b.dataset.ok="1";b.click();},{code:vCode});
+      var isVend = !!b.closest("#panel-vendor") || t.indexOf("vendor")!==-1;
+      var sel = (b.closest("form")||document).querySelector("select#vendorCategory, select#srvUserCategory, select");
+      var code = sel && sel.value ? sel.value.split(" ")[0] : "3VA-SRV";
+      if(isVend){
+        window.openBilingualIntegrityPact({code:code, partyRole:"Service Vendor", onConfirm:function(){
+          var vf = document.getElementById("vendorForm"); if(vf) vf.requestSubmit();
+        }});
+      } else {
+        window.openBilingualIntegrityPact({code:code, partyRole:"Service User", onConfirm:function(){
+          open3va("service",0,function(){
+            var sf = b.closest("form"); if(sf){b.dataset.ok="1";b.click();setTimeout(function(){delete b.dataset.ok;},200);}
+          },{code:code});
+        }});
+      }
     } else if(t.indexOf("buyer verification")!==-1 || t.indexOf("down payment")!==-1){
       e.preventDefault(); e.stopImmediatePropagation();
       var i=document.querySelector("input[name*=price],input[id*=price]");
@@ -952,6 +957,8 @@ renderListings('property');
     if (isVendorActive) {
       var mEl = document.getElementById("evaM");
       if (mEl) mEl.style.display = "none";
+      var vf = document.getElementById("vendorForm");
+      if (vf && !vf.dataset.s15Done) { vf.dataset.s15Done="1"; vf.requestSubmit(); setTimeout(function(){delete vf.dataset.s15Done;},1000); }
       return;
     }
     var isSrv = /70%|service|3va-srv/i.test(String(pctText || "") + " " + String(assetCode || ""));
@@ -1173,7 +1180,7 @@ renderListings('property');
   };
   function compressImage(file) {
     return new Promise((resolve) => {
-      if (!file) return resolve('https://unsplash.com');
+      if (!file) return resolve('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="400" height="240"><rect width="100%25" height="100%25" fill="%23162b22"/><text x="50%25" y="50%25" fill="%23f3d27a" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">EASTVENTURA VERIFIED VENDOR</text></svg>');
       const r = new FileReader();
       r.onload = (e) => {
         const img = new Image();
@@ -1889,13 +1896,7 @@ renderListings('property');
     const inp = document.getElementById('evaAuthorPinInput');
     inp.focus();
     const verify = () => {
-      crypto.subtle.digest('SHA-256', new TextEncoder().encode((inp.value||'').trim())).then(b=>{const x=Array.from(new Uint8Array(b)).map(v=>v.toString(16).padStart(2,'0')).join(''); if(x==='f66dfa005f4fa0dfb6ef5f97d1ccceb8a9d3230b541f9dd24cc76a3c65c6f80b'){window.is3vaSuperAdmin=true;sessionStorage.setItem('3va_author_session_open','1');sessionStorage.setItem('3va_sa_unlocked','1');m.remove();alert('Author Mode Unlocked');}else{alert('Invalid Author PIN');}}); if(false){
-        m.remove();
-        window.is3vaSuperAdmin = true; sessionStorage.setItem('3va_sa_unlocked', '1'); syncAuthorState();
-        alert('Author Mode Unlocked: Full editing & validation bypass active across all tabs.');
-      } else {
-        inp.value = ''; inp.placeholder = 'Invalid PIN — Try Again'; inp.style.borderColor = '#ef4444';
-      }
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode((inp.value||'').trim())).then(b=>{const x=Array.from(new Uint8Array(b)).map(v=>v.toString(16).padStart(2,'0')).join(''); if(x==='f66dfa005f4fa0dfb6ef5f97d1ccceb8a9d3230b541f9dd24cc76a3c65c6f80b'){window.is3vaSuperAdmin=true;sessionStorage.setItem('3va_author_session_open','1');sessionStorage.setItem('3va_sa_unlocked','1');if(typeof syncAuthorState==='function')syncAuthorState();m.remove();alert('Author Mode Unlocked');}else{inp.value='';inp.placeholder='Invalid PIN — Try Again';inp.style.borderColor='#ef4444';}});
     };
     document.getElementById('evaAuthorPinSubmit').onclick = verify;
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') verify(); });
@@ -1926,7 +1927,9 @@ renderListings('property');
       }
     });
   }
-  window.openBilingualIntegrityPact = function(opts) {
+  window.openBilingualIntegrityPact = function(opts, legacyCb) {
+    if (typeof opts === 'string') { opts = { partyRole: opts, onConfirm: legacyCb }; }
+    window._evaPactOnConfirm = (opts && typeof opts.onConfirm === 'function') ? opts.onConfirm : null;
     const vTariffEl = document.getElementById('vendorTariff');
     const vCatEl = document.getElementById('vendorCategory');
     const sCatEl = document.getElementById('srvUserCategory') || document.querySelector('#panel-service select:not(#srvRole)');
@@ -1987,9 +1990,9 @@ renderListings('property');
       const vprice = window._s14ActiveTariff || 0;
       modal.remove();
       alert('✅ STATUS: SUBMITTED · CHECKOUT READY\n\nIntegrity Pact ID: ' + vhash + '\nService: ' + vcode + (vprice > 0 ? ('\nAgreed Tariff: IDR ' + vprice.toLocaleString('en-US')) : '') + '\n\nProceeding to Official Agreement & Checkout...');
-      if (typeof window.open3va === "function") {
-        window.open3va("service", vprice, null, { code: vcode });
-      }
+      const cb = window._evaPactOnConfirm; window._evaPactOnConfirm = null;
+      if (typeof cb === "function") { cb(); }
+      else if (typeof window.open3va === "function") { window.open3va("service", vprice, null, { code: vcode }); }
     }
   });
 
@@ -2019,7 +2022,7 @@ renderListings('property');
 
   // 6. PASANG BILINGUAL INTEGRITY PACT & MILESTONE PAYMENT COMMITMENT DI KEDUA SISI (SERVICE USER & VENDOR)
   // Berlaku identik di Desktop Mozilla maupun Mobile Phone tanpa popup loop.
-  function attachUnifiedBilingualPactTriggers() {
+  function attachUnifiedBilingualPactTriggers() { return;
     ['panel-service', 'panel-vendor'].forEach(panelId => {
       const panel = document.getElementById(panelId);
       if (!panel) return;
