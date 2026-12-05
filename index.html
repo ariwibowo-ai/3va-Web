@@ -396,7 +396,7 @@
 
 <!-- STEP 4 -->
 <div id="owner-step-4" style="display:none">
-<label>Upload Property / Land Photos (EXIF GPS metadata automatically stripped)<input type="file" multiple accept="image/*"></label>
+<label>Upload Property / Land Photos (.JPG, .JPEG, .PDF · Max 2 MB/file — EXIF GPS stripped)<input type="file" id="ownerMediaFiles" multiple accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf" onchange="validate3vaFiles(this)"></label>
 <div class="box-info" style="margin-top:12px">
 <strong>30-Day Active Listing Cycle & Anti-Bypass Agreement:</strong><br>
 • Listings remain active for 30 days with an automated availability check on Day 25.<br>
@@ -484,13 +484,13 @@ To protect asset owners and EASTVENTURA (eastventura.biz.id &amp; affiliated pla
 </select>
 </label>
 </div>
+<label style="margin-top:10px">PIC / Expert Full Name *<input id="vendorPicName" required placeholder="Your full name"></label>
 <div class="form-row" style="margin-top:10px">
-<label>PIC / Expert Full Name *<input id="vendorPicName" required placeholder="Your full name"></label>
 <label>Active Email *<input type="email" id="vendorEmail" required placeholder="expert@domain.com"></label>
 <label>Active WhatsApp Number *<input type="tel" id="vendorWa" required placeholder="+62 812-..."></label>
 </div>
 <label style="margin-top:10px">Technical Scope, Tools &amp; Certifications *<textarea id="vendorScope" required placeholder="Describe your technical expertise, equipment capacity, or completed projects in Eastern Indonesia..."></textarea></label>
-<label style="margin-top:10px">Upload Portfolio / Certificate / Company Profile Photo<input type="file" id="vendorPhoto" accept="image/*"></label>
+<label style="margin-top:10px">Upload Portfolio / Certificate / Company Profile (.JPG, .JPEG, .PDF · Max 2 MB)<input type="file" id="vendorPhoto" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf" onchange="validate3vaFiles(this)"></label>
 <div class="box-private" style="margin-top:10px"><strong>🔒 Private KYC &amp; Credential Curation (UU PDP No. 27/2022 Zero-Storage Policy):</strong><br>For your data security, do <strong>not</strong> upload KTP, NPWP, or Passport files on this public web form. Upon submitting this registration, you will immediately receive an official confirmation email from <strong>author@eastventura.biz.id</strong> containing private instructions to submit your identity verification (KTP/NPWP for Indonesian specialists or Passport/KITAS for foreign experts) alongside your competency certificates for closed curation.</div>
 <label class="check-item" style="margin-top:8px"><input type="checkbox" id="vendorKycConsent" required> <strong>I consent to EASTVENTURA’s closed KYC &amp; competency verification protocol and agree to submit authentic identity &amp; certification documents privately via author@eastventura.biz.id.</strong></label>
 <label class="check-item" style="margin-top:10px"><input type="checkbox" id="vendorAgree" required> <strong>I confirm my credentials are authentic and agree to eastventura.biz.id’s 70% DP / 30% Completion Milestone Payment Terms, K3 Safety Standards &amp; Anti-Bypass Clause.</strong></label>
@@ -633,7 +633,7 @@ updateOwnerLogic();
 populateRegencies();
 updatePriceHint();
 }
-function closeModal(id){document.getElementById(id).classList.remove('show')}
+function closeModal(id){var el=document.getElementById(id);if(el){el.classList.remove('show','open');el.style.display='';}}
 function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}
 
 function switchTab(tab){
@@ -1178,9 +1178,19 @@ renderListings('property');
       'Public Area, Garden Maintenance & Plant Nursery': 'IDR 2,500,000 – 12,000,000 / month (Resort / Estate Landscaping)'
     }
   };
+  window.validate3vaFiles = function(inp) {
+    if (!inp || !inp.files) return true;
+    for (let i = 0; i < inp.files.length; i++) {
+      const f = inp.files[i];
+      const okExt = /\.(jpe?g|pdf)$/i.test(f.name) || /^(image\/jpeg|application\/pdf)$/i.test(f.type);
+      if (!okExt) { alert('Format tidak didukung (' + f.name + '). Hanya menerima file .JPG, .JPEG, atau .PDF.'); inp.value = ''; return false; }
+      if (f.size > 2 * 1024 * 1024) { alert('Ukuran file terlalu besar (' + f.name + '). Maksimal 2 MB per file.'); inp.value = ''; return false; }
+    }
+    return true;
+  };
   function compressImage(file) {
     return new Promise((resolve) => {
-      if (!file) return resolve('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="400" height="240"><rect width="100%25" height="100%25" fill="%23162b22"/><text x="50%25" y="50%25" fill="%23f3d27a" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">EASTVENTURA VERIFIED VENDOR</text></svg>');
+      if (!file || /pdf$/i.test(file.type || file.name)) return resolve('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="400" height="240"><rect width="100%25" height="100%25" fill="%23162b22"/><text x="50%25" y="50%25" fill="%23f3d27a" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">EASTVENTURA VERIFIED DOSSIER</text></svg>');
       const r = new FileReader();
       r.onload = (e) => {
         const img = new Image();
@@ -1265,8 +1275,9 @@ renderListings('property');
         });
         localStorage.setItem(LS_VENDORS, JSON.stringify(vendors));
         renderVendors(); vf.reset(); document.getElementById('vendorTariff').dataset.edited = ''; syncVendorForm();
+        if (typeof closeModal === 'function') closeModal('loginModal');
         alert('Published! ' + code + ' is now live in the eastventura.biz.id Service Vendor Directory.\n\nEMAIL NOTICE: Please check your Inbox or Spam/Junk folder for your Reference Code and Closed KYC Dossier instructions.');
-        document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => { (document.getElementById('liveVendorDirectory') || document.getElementById('services'))?.scrollIntoView({ behavior: 'smooth' }); }, 150);
       });
     }
     const of = document.querySelector('#panel-owner form');
@@ -1561,7 +1572,7 @@ renderListings('property');
     injectVendorAvailabilityAndBpjs();
     injectServiceUserSchedule();
     const sForm = document.querySelector('#panel-service form');
-    if (sForm && !sForm.dataset.pactBound) {
+    if (false && sForm && !sForm.dataset.pactBound) {
       sForm.dataset.pactBound = '1';
       sForm.removeAttribute('onsubmit');
       sForm.addEventListener('submit', (e) => {
@@ -1909,8 +1920,9 @@ renderListings('property');
       e.preventDefault(); e.stopPropagation();
       const nav = document.getElementById('navlinks');
       if (nav) { nav.classList.remove('open', 'active', 'show'); if (window.innerWidth <= 768) nav.style.display = ''; }
+      if (typeof window.openLogin === 'function') { window.openLogin(); }
       const lm = document.getElementById('loginModal');
-      if (lm) { if (typeof window.openModal === 'function') window.openModal('loginModal'); else { lm.style.display = 'flex'; lm.classList.add('open'); } }
+      if (lm) { lm.style.display = ''; lm.classList.add('show'); }
     }
   }, true);
   function fixMobileMemberLogin() {
@@ -2302,7 +2314,7 @@ renderListings('property');
     var userGrandTotal = workerNet + bpjsTotal + pph21UserBorne + agencyFee;
     box.innerHTML = '<b>100% Hak Bersih Human Expert (Zero Deduction):</b> ' + fmtIDR(workerNet) + ' (Base + Urgent + Taksi + Paket RAB)<br>' +
       '<b>Auto-Deduction Awal Closing (Beban Service User):</b> BPJS SIPP-Online: <b style="color:#15803d;">' + (needBpjs ? fmtIDR(bpjsTotal) + ' (JKK+JKM)' : 'Rp 0 (Opsional)') + '</b> · PPh 21 Expert (2,5% Ditanggung User): <b style="color:#15803d;">' + fmtIDR(pph21UserBorne) + '</b><br>' +
-      '<b>Agency Fee EASTVENTURA (" + Math.round(feeRate*100) + "% Terpisah):</b> ' + fmtIDR(agencyFee) + ' | <b style="color:#0f172a;">TOTAL PRICE LOCK USER: ' + fmtIDR(userGrandTotal) + '</b>';
+      '<b>Agency Fee EASTVENTURA (' + Math.round(feeRate*100) + '% Terpisah):</b> ' + fmtIDR(agencyFee) + ' | <b style="color:#0f172a;">TOTAL PRICE LOCK USER: ' + fmtIDR(userGrandTotal) + '</b>';
   };
   document.addEventListener("change", function(e) { if (e.target && /^pl(ContractType|BaseFee|UrgentZone|AddonFee)$/.test(e.target.id)) window.recalc3vaPriceLock(window._e5SrvTitle || ""); });
   document.addEventListener("input", function(e) { if (e.target && /^pl(BaseFee|AddonFee)$/.test(e.target.id)) window.recalc3vaPriceLock(window._e5SrvTitle || ""); });
