@@ -490,7 +490,9 @@ To protect asset owners and EASTVENTURA (eastventura.biz.id &amp; affiliated pla
 <label>Active WhatsApp Number *<input type="tel" id="vendorWa" required placeholder="+62 812-..."></label>
 </div>
 <label style="margin-top:10px">Technical Scope, Tools &amp; Certifications *<textarea id="vendorScope" required placeholder="Describe your technical expertise, equipment capacity, or completed projects in Eastern Indonesia..."></textarea></label>
-<label style="margin-top:10px">Upload Portfolio / Certificate / Company Profile (.JPG, .JPEG, .PDF · Max 2 MB)<input type="file" id="vendorPhoto" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf" onchange="validate3vaFiles(this)"></label>
+<div id="vendorHumanPhotoBox" style="margin-top:10px"><label>1. Upload Your Photo (.JPG / .JPEG · Max 2 MB — Human Expert)<input type="file" id="vendorHumanPhoto" accept=".jpg,.jpeg,image/jpeg" onchange="validate3vaFiles(this,'jpg')"></label></div>
+<div id="vendorCorpBasecampBox" style="display:none;margin-top:10px"><label>1. Upload Your Basecamp / Workshop Place Pict (.JPG / .JPEG · Max 2 MB — Corporate Vendor)<input type="file" id="vendorCorpPhoto" accept=".jpg,.jpeg,image/jpeg" onchange="validate3vaFiles(this,'jpg')"></label></div>
+<div style="margin-top:10px"><label>2. Upload Portfolio / Certificate / Company Profile (.PDF · Max 2 MB — Human Expert &amp; Corporate)<input type="file" id="vendorDocPdf" accept=".pdf,application/pdf" onchange="validate3vaFiles(this,'pdf')"></label></div>
 <div class="box-private" style="margin-top:10px"><strong>🔒 Private KYC &amp; Credential Curation (UU PDP No. 27/2022 Zero-Storage Policy):</strong><br>For your data security, do <strong>not</strong> upload KTP, NPWP, or Passport files on this public web form. Upon submitting this registration, you will immediately receive an official confirmation email from <strong>author@eastventura.biz.id</strong> containing private instructions to submit your identity verification (KTP/NPWP for Indonesian specialists or Passport/KITAS for foreign experts) alongside your competency certificates for closed curation.</div>
 <label class="check-item" style="margin-top:8px"><input type="checkbox" id="vendorKycConsent" required> <strong>I consent to EASTVENTURA’s closed KYC &amp; competency verification protocol and agree to submit authentic identity &amp; certification documents privately via author@eastventura.biz.id.</strong></label>
 <label class="check-item" style="margin-top:10px"><input type="checkbox" id="vendorAgree" required> <strong>I confirm my credentials are authentic and agree to eastventura.biz.id’s 70% DP / 30% Completion Milestone Payment Terms, K3 Safety Standards &amp; Anti-Bypass Clause.</strong></label>
@@ -1178,16 +1180,27 @@ renderListings('property');
       'Public Area, Garden Maintenance & Plant Nursery': 'IDR 2,500,000 – 12,000,000 / month (Resort / Estate Landscaping)'
     }
   };
-  window.validate3vaFiles = function(inp) {
+  window.validate3vaFiles = function(inp, mode) {
     if (!inp || !inp.files) return true;
     for (let i = 0; i < inp.files.length; i++) {
       const f = inp.files[i];
-      const okExt = /\.(jpe?g|pdf)$/i.test(f.name) || /^(image\/jpeg|application\/pdf)$/i.test(f.type);
-      if (!okExt) { alert('Format tidak didukung (' + f.name + '). Hanya menerima file .JPG, .JPEG, atau .PDF.'); inp.value = ''; return false; }
+      const isJpg = /\.jpe?g$/i.test(f.name) || /^image\/jpeg$/i.test(f.type);
+      const isPdf = /\.pdf$/i.test(f.name) || /^application\/pdf$/i.test(f.type);
+      const okExt = mode === 'jpg' ? isJpg : (mode === 'pdf' ? isPdf : (isJpg || isPdf));
+      if (!okExt) { alert('Format tidak sesuai untuk ' + f.name + '. Gunakan ' + (mode === 'jpg' ? '.JPG / .JPEG' : (mode === 'pdf' ? '.PDF' : '.JPG, .JPEG, atau .PDF')) + '.'); inp.value = ''; return false; }
       if (f.size > 2 * 1024 * 1024) { alert('Ukuran file terlalu besar (' + f.name + '). Maksimal 2 MB per file.'); inp.value = ''; return false; }
     }
     return true;
   };
+  function readPdfDataUrl(file) {
+    return new Promise((resolve) => {
+      if (!file) return resolve('');
+      const r = new FileReader();
+      r.onload = (e) => resolve(e.target.result || '');
+      r.onerror = () => resolve('');
+      r.readAsDataURL(file);
+    });
+  }
   function compressImage(file) {
     return new Promise((resolve) => {
       if (!file || /pdf$/i.test(file.type || file.name)) return resolve('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="400" height="240"><rect width="100%25" height="100%25" fill="%23162b22"/><text x="50%25" y="50%25" fill="%23f3d27a" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">EASTVENTURA VERIFIED DOSSIER</text></svg>');
@@ -1211,6 +1224,10 @@ renderListings('property');
     const catSel = document.getElementById('vendorCategory');
     const corpBox = document.getElementById('vendorCorpBox');
     if (corpBox) corpBox.style.display = (role === 'Corporate Vendor') ? 'block' : 'none';
+    const hPhotoBox = document.getElementById('vendorHumanPhotoBox');
+    const cPhotoBox = document.getElementById('vendorCorpBasecampBox');
+    if (hPhotoBox) hPhotoBox.style.display = (role === 'Corporate Vendor') ? 'none' : 'block';
+    if (cPhotoBox) cPhotoBox.style.display = (role === 'Corporate Vendor') ? 'block' : 'none';
     if (catSel && VENDOR_MATRIX[role]) {
       catSel.innerHTML = Object.keys(VENDOR_MATRIX[role]).map(k => '<option value="' + k + '">' + k + '</option>').join('');
     }
@@ -1242,7 +1259,9 @@ renderListings('property');
     box.innerHTML = '<h3 style="margin-bottom:12px">Verified Human Experts &amp; Corporate Vendors (' + vendors.length + ')</h3><div class="service-grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px">' +
       vendors.map(v => {
         const jCode = v.jobCode || (v.role === 'Corporate Vendor' ? '3VA-CV' : '3VA-XP');
-        return '<div class="service" style="background:#fff"><img src="' + v.img + '" style="width:100%;height:140px;object-fit:cover;border-radius:6px;margin-bottom:10px"><div class="eva-srv-badge-wrap" style="margin-bottom:6px"><span class="eva-pill-badge" style="cursor:default"><span>' + v.code + ' · ' + jCode + '</span></span><span class="eva-verified-tag">' + v.region + '</span></div><div class="num" style="color:var(--green);font-weight:700">' + v.role + ' · ' + v.category + '</div><h3>' + v.displayName + '</h3><p style="font-size:13px"><strong>Tier:</strong> ' + v.tier + '<br>' + v.scope + '</p><div class="fee">' + v.tariff + ' (' + v.basis + ')</div></div>';
+        const picLbl = v.role === 'Corporate Vendor' ? 'Basecamp / Workshop' : 'Verified Expert Photo';
+        const pdfBtn = v.pdfData ? '<div style="margin-top:8px"><a href="' + v.pdfData + '" download="' + (v.pdfName || (v.code + '-Profile.pdf')) + '" style="display:inline-block;padding:5px 10px;background:#162b22;color:#f3d27a;border:1px solid #c59b27;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">📄 View / Download ' + (v.pdfName || 'Portfolio / Profile (PDF)') + '</a></div>' : '';
+        return '<div class="service" style="background:#fff"><div style="position:relative;margin-bottom:10px"><img src="' + v.img + '" style="width:100%;height:150px;object-fit:cover;border-radius:6px;display:block"><span style="position:absolute;bottom:6px;left:6px;background:rgba(22,43,34,0.88);color:#f3d27a;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">' + picLbl + '</span></div><div class="eva-srv-badge-wrap" style="margin-bottom:6px"><span class="eva-pill-badge" style="cursor:default"><span>' + v.code + ' · ' + jCode + '</span></span><span class="eva-verified-tag">' + v.region + '</span></div><div class="num" style="color:var(--green);font-weight:700">' + v.role + ' · ' + v.category + '</div><h3>' + v.displayName + '</h3><p style="font-size:13px"><strong>Tier:</strong> ' + v.tier + '<br>' + v.scope + '</p><div class="fee">' + v.tariff + ' (' + v.basis + ')</div>' + pdfBtn + '</div>';
       }).join('') + '</div>';
   }
   function bindForms() {
@@ -1271,7 +1290,9 @@ renderListings('property');
           tariff: document.getElementById('vendorTariff').value.trim(),
           tier: document.getElementById('vendorTier').value,
           scope: document.getElementById('vendorScope').value.trim(),
-          img: await compressImage(document.getElementById('vendorPhoto')?.files[0])
+          img: await compressImage(role === 'Corporate Vendor' ? document.getElementById('vendorCorpPhoto')?.files[0] : document.getElementById('vendorHumanPhoto')?.files[0]),
+          pdfName: document.getElementById('vendorDocPdf')?.files[0]?.name || '',
+          pdfData: await readPdfDataUrl(document.getElementById('vendorDocPdf')?.files[0])
         });
         localStorage.setItem(LS_VENDORS, JSON.stringify(vendors));
         renderVendors(); vf.reset(); document.getElementById('vendorTariff').dataset.edited = ''; syncVendorForm();
@@ -2615,7 +2636,7 @@ renderListings('property');
     if (!btn) return;
     const id = btn.id || "";
     const txt = (btn.textContent || "").trim();
-    if (id === "evaOk" || id === "pactSignConfirmBtn" || /I Agree & Electronically Sign/i.test(txt)) {
+    if (id === "evaOk") {
       const active = getActivePortalForm();
       const info = active ? collectFormSummary(active.form) : { name: "", email: "", contact: "-", summary: "" };
       const mName = (document.getElementById("evaSigName")?.value || document.getElementById("pactSigName")?.value || info.name || "Signatory Party").trim();
