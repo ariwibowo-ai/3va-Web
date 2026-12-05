@@ -490,9 +490,9 @@ To protect asset owners and EASTVENTURA (eastventura.biz.id &amp; affiliated pla
 <label>Active WhatsApp Number *<input type="tel" id="vendorWa" required placeholder="+62 812-..."></label>
 </div>
 <label style="margin-top:10px">Technical Scope, Tools &amp; Certifications *<textarea id="vendorScope" required placeholder="Describe your technical expertise, equipment capacity, or completed projects in Eastern Indonesia..."></textarea></label>
-<div id="vendorHumanPhotoBox" style="margin-top:10px"><label>1. Upload Your Photo (.JPG / .JPEG · Max 2 MB — Human Expert)<input type="file" id="vendorHumanPhoto" accept=".jpg,.jpeg,image/jpeg" onchange="validate3vaFiles(this,'jpg')"></label></div>
-<div id="vendorCorpBasecampBox" style="display:none;margin-top:10px"><label>1. Upload Your Basecamp / Workshop Place Pict (.JPG / .JPEG · Max 2 MB — Corporate Vendor)<input type="file" id="vendorCorpPhoto" accept=".jpg,.jpeg,image/jpeg" onchange="validate3vaFiles(this,'jpg')"></label></div>
-<div style="margin-top:10px"><label>2. Upload Portfolio / Certificate / Company Profile (.PDF · Max 2 MB — Human Expert &amp; Corporate)<input type="file" id="vendorDocPdf" accept=".pdf,application/pdf" onchange="validate3vaFiles(this,'pdf')"></label></div>
+<div id="vendorHumanPhotoBox" style="margin-top:10px"><label>1. Upload Your Photo (.JPG / .JPEG · Max 2 MB — Specially for Human Expert)<input type="file" id="vendorHumanPhoto" accept=".jpg,.jpeg,image/jpeg" onchange="validate3vaFiles(this,'jpg')"></label></div>
+<div id="vendorCorpBasecampBox" style="margin-top:10px"><label>2. Upload Your Basecamp / Workshop Place Pict (.JPG / .JPEG · Max 2 MB — Specially for Service Vendor Corporate)<input type="file" id="vendorCorpPhoto" accept=".jpg,.jpeg,image/jpeg" onchange="validate3vaFiles(this,'jpg')"></label></div>
+<div style="margin-top:10px"><label>3. Upload Portfolio / Certificate / Company Profile (.PDF · Max 2 MB — For Human Expert &amp; Corporate)<input type="file" id="vendorDocPdf" accept=".pdf,application/pdf" onchange="validate3vaFiles(this,'pdf')"></label></div>
 <div class="box-private" style="margin-top:10px"><strong>🔒 Private KYC &amp; Credential Curation (UU PDP No. 27/2022 Zero-Storage Policy):</strong><br>For your data security, do <strong>not</strong> upload KTP, NPWP, or Passport files on this public web form. Upon submitting this registration, you will immediately receive an official confirmation email from <strong>author@eastventura.biz.id</strong> containing private instructions to submit your identity verification (KTP/NPWP for Indonesian specialists or Passport/KITAS for foreign experts) alongside your competency certificates for closed curation.</div>
 <label class="check-item" style="margin-top:8px"><input type="checkbox" id="vendorKycConsent" required> <strong>I consent to EASTVENTURA’s closed KYC &amp; competency verification protocol and agree to submit authentic identity &amp; certification documents privately via author@eastventura.biz.id.</strong></label>
 <label class="check-item" style="margin-top:10px"><input type="checkbox" id="vendorAgree" required> <strong>I confirm my credentials are authentic and agree to eastventura.biz.id’s 70% DP / 30% Completion Milestone Payment Terms, K3 Safety Standards &amp; Anti-Bypass Clause.</strong></label>
@@ -1226,8 +1226,8 @@ renderListings('property');
     if (corpBox) corpBox.style.display = (role === 'Corporate Vendor') ? 'block' : 'none';
     const hPhotoBox = document.getElementById('vendorHumanPhotoBox');
     const cPhotoBox = document.getElementById('vendorCorpBasecampBox');
-    if (hPhotoBox) hPhotoBox.style.display = (role === 'Corporate Vendor') ? 'none' : 'block';
-    if (cPhotoBox) cPhotoBox.style.display = (role === 'Corporate Vendor') ? 'block' : 'none';
+    
+    
     if (catSel && VENDOR_MATRIX[role]) {
       catSel.innerHTML = Object.keys(VENDOR_MATRIX[role]).map(k => '<option value="' + k + '">' + k + '</option>').join('');
     }
