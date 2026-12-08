@@ -2602,6 +2602,210 @@ renderListings('property');
     }
   }, true);
 })();
+
+(function(){
+  const GAS_API = ["https://script.google.", "com/macros/s/",
+    "AKfycbyHP5f2HY4Fw8X_xamBnbNp-eZUX_PZSGbni_oqS55Fuzeh-vtGCRWDtyr9f-BKXYqA",
+    "/exec"].join("");
+  const PIN_HASH = "f66dfa005f4fa0dfb6ef5f97d1ccceb8a9d3230b541f9dd24cc76a3c65c6f80b";
+  const LS_QUEUE = "3va_local_mod_queue_v1";
+  const LS_VENDORS = "3va_live_vendors_v1";
+  const LS_LISTINGS = "3va_live_listings_v1";
+  const esc = s => String(s||"").replace(/[&<>"']/g,
+    c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function showMemberPopup(opts){
+    let ov = document.getElementById("evaMemberWelcomeModal");
+    if (!ov) {
+      ov = document.createElement("div"); ov.id = "evaMemberWelcomeModal";
+      ov.style.cssText = "position:fixed;inset:0;z-index:2147483646;background:rgba(10,20,16,.8);display:flex;align-items:center;justify-content:center;padding:16px;";
+      document.body.appendChild(ov);
+    }
+    const pactId = opts.pactId || ("PACT-" + Math.floor(100000 + Math.random()*900000));
+    ov.innerHTML = `<div style="background:#fff;max-width:440px;width:100%;border-radius:12px;border:2px solid #c59b27;overflow:hidden;"><div style="background:#162b22;color:#f3d27a;padding:12px 16px;font-weight:700;">EASTVENTURA · Official Membership</div><div style="padding:18px;font-size:13px;color:#1e293b;"><div style="color:#166534;font-weight:800;font-size:11px;">✓ ELECTRONICALLY SIGNED</div><h3 style="margin:4px 0 8px;color:#162b22;font-size:19px;">Thank you, now you are our member!</h3><p style="margin:0 0 10px;">Terima kasih, kini Anda resmi terdaftar sebagai anggota <b>EASTVENTURA</b>.</p><div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:12px;"><div><b>Member:</b> ${esc(opts.name||"Member")} (${esc(opts.role||"Partner")})</div><div><b>Ref:</b> ${esc(opts.code||"-")} · <b>Pact:</b> ${esc(pactId)}</div><div><b>Status:</b> <span style="color:#b45309;font-weight:700;">PENDING_APPROVAL</span></div></div><button type="button" id="evaCloseMbrBtn" style="width:100%;background:#162b22;color:#f3d27a;border:1px solid #c59b27;padding:9px;border-radius:6px;font-weight:700;cursor:pointer;">Selesai &amp; Tutup</button></div></div>`;
+    ov.style.display = "flex";
+    document.getElementById("evaCloseMbrBtn").onclick = () => { ov.style.display = "none"; };
+  }
+  function openVendor7030Modal(fd, onSigned){
+    let m = document.getElementById("evaVendor7030Modal");
+    if (!m) {
+      m = document.createElement("div"); m.id = "evaVendor7030Modal";
+      m.style.cssText = "position:fixed;inset:0;z-index:2147483645;background:rgba(10,20,16,.82);display:flex;align-items:center;justify-content:center;padding:14px;";
+      document.body.appendChild(m);
+    }
+    const pactId = "3VA-7030-" + Math.floor(100000 + Math.random()*900000);
+    const h7030 = [
+      '<div style="background:#fff;max-width:720px;width:100%;max-height:92vh;display:flex;flex-direction:column;border-radius:10px;border:2px solid #c59b27;overflow:hidden;">',
+      '<div style="background:#162b22;color:#f3d27a;padding:12px 16px;font-weight:700;">2-Page Bilingual Integrity Pact &amp; 70/30 Agreement (' + pactId + ')</div>',
+      '<div style="padding:16px 20px;overflow-y:auto;font-size:12.5px;line-height:1.55;color:#1e293b;">',
+      '<b>PAGE 1/2 — INTEGRITY PACT &amp; SHARIA (0% POTONGAN UPAH):</b> Tarif standar Vendor (' + esc(fd.tariff) + ') diterima penuh 100%; fee platform dibebankan terpisah ke Pengguna Jasa. Dokumen KTP/NPWP/Sertifikat dikirim tertutup ke author@eastventura.biz.id (UU PDP No. 27/2022). Anti-bypass 24 bulan &amp; kepatuhan K3 berlaku.'
+    ];
+    h7030.push(
+      '<hr style="margin:12px 0;border:none;border-top:2px dashed #94a3b8;">',
+      '<b>PAGE 2/2 — 70% DP / 30% COMPLETION MILESTONE PAYMENT:</b> Termin I (70% DP) dibayar setelah verifikasi mutasi bank &amp; mobilisasi; Termin II (30%) dibayar setelah BAST disetujui. Kewajiban PPh 21 &amp; BPJS Ketenagakerjaan (PP 44/2015) untuk Tenaga Ahli Individu ditanggung Pengguna Jasa.',
+      '<div style="background:#fefce8;border:1px solid #c59b27;padding:10px;margin-top:10px;border-radius:6px;"><label style="font-weight:700;cursor:pointer;"><input type="checkbox" id="eva7030Chk"> Saya (' + esc(fd.displayName) + ') menyetujui Halaman 1 &amp; 2 dan menandatanganinya secara elektronik.</label></div></div>',
+      '<div style="padding:12px 16px;background:#f1f5f9;display:flex;justify-content:space-between;gap:8px;"><button type="button" onclick="window.print()" style="padding:7px 12px;border:1px solid #162b22;border-radius:6px;font-weight:700;cursor:pointer;">🖨 Print / Save PDF</button><button type="button" id="eva7030Go" style="background:#162b22;color:#f3d27a;border:1px solid #c59b27;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;">✓ I Agree &amp; Sign</button></div></div>'
+    );
+    m.innerHTML = h7030.join("");
+    m.style.display = "flex";
+    document.getElementById("eva7030Go").onclick = function(){
+      if (!document.getElementById("eva7030Chk").checked) return alert("Centang persetujuan Halaman 1 & 2 dahulu.");
+      m.style.display = "none";
+      onSigned(pactId);
+    };
+  }
+  async function submitToQueue(item){
+    const q = JSON.parse(localStorage.getItem(LS_QUEUE) || "[]");
+    q.unshift(item);
+    localStorage.setItem(LS_QUEUE, JSON.stringify(q.slice(0, 40)));
+    try {
+      await fetch(GAS_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ action: "submit" }, item)) });
+    } catch(e) {}
+  }
+  async function syncApprovedCloud(){
+    try {
+      const res = await fetch(GAS_API + "?action=approved");
+      const data = await res.json();
+      if (!data || !data.ok || !Array.isArray(data.items)) return;
+      const vList = [], lList = [];
+      data.items.forEach(r => {
+        if (r.kind === "vendor") vList.push({ code:r.code, role:r.role, jobCode:r.jobCode, displayName:r.displayName, category:r.category, region:r.region, basis:r.basis, tariff:r.tariff, tier:r.tier, scope:r.scope, img:r.imgUrl, pdfName:r.pdfName, pdfData:r.pdfUrl });
+        else lList.push({ id:r.code, code:r.code, type:r.kind==="property"?"property":"land", title:r.displayName, area:r.region, place:r.place, zone:r.category, status:"For Sale", badge:r.code, price:r.tariff, size:r.basis, img:r.imgUrl });
+      });
+      localStorage.setItem(LS_VENDORS, JSON.stringify(vList));
+      localStorage.setItem(LS_LISTINGS, JSON.stringify(lList));
+      if (typeof listings !== "undefined") {
+        lList.forEach(it => { if (!listings.some(x => x.id === it.id)) listings.unshift(it); });
+        if (typeof renderListings === "function") { renderListings("land"); renderListings("property"); }
+      }
+      window.dispatchEvent(new Event("DOMContentLoaded"));
+    } catch(e) {}
+  }
+  async function openAuthorModPanel(){
+    let m = document.getElementById("evaAuthorModModal");
+    if (!m) {
+      m = document.createElement("div"); m.id = "evaAuthorModModal";
+      m.style.cssText = "position:fixed;inset:0;z-index:2147483646;background:rgba(10,20,16,.82);display:flex;align-items:center;justify-content:center;padding:14px;";
+      document.body.appendChild(m);
+    }
+    m.innerHTML = '<div style="background:#fff;max-width:840px;width:100%;max-height:90vh;display:flex;flex-direction:column;border-radius:12px;border:2px solid #c59b27;overflow:hidden;"><div style="background:#162b22;color:#f3d27a;padding:13px 16px;display:flex;justify-content:space-between;"><b>📋 Portal Moderasi Author</b><button type="button" onclick="document.getElementById(\'evaAuthorModModal\').style.display=\'none\'" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button></div><div id="evaModBody" style="padding:15px;overflow-y:auto;font-size:13px;">Memuat antrean...</div></div>';
+    m.style.display = "flex";
+    let items = [];
+    try {
+      const res = await fetch(GAS_API + "?action=queue&pinHash=" + PIN_HASH);
+      const d = await res.json();
+      if (d && d.ok) items = d.items || [];
+    } catch(e) {}
+    if (!items.length) items = JSON.parse(localStorage.getItem(LS_QUEUE) || "[]");
+    const body = document.getElementById("evaModBody");
+    if (!items.length) { body.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Belum ada antrean moderasi.</p>'; return; }
+    body.innerHTML = items.map(it => {
+      const st = it.status || "PENDING_APPROVAL";
+      const img = it.imgUrl || it.imgData || "", pdf = it.pdfUrl || it.pdfData || "";
+      return '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap;background:#f8fafc;">' +
+        (img ? '<img src="' + esc(img) + '" style="width:120px;height:90px;object-fit:cover;border-radius:6px;">' : '') +
+        '<div style="flex:1;min-width:210px;"><div><b>' + esc(it.code) + ' · ' + esc(it.displayName) + '</b> <span style="color:#b45309;font-size:11px;font-weight:800;">[' + esc(st) + ']</span></div>' +
+        '<div style="font-size:12px;color:#334155;">' + esc(it.role||it.kind) + ' · ' + esc(it.category) + ' · ' + esc(it.tariff) + '</div>' +
+        (pdf ? '<a href="' + esc(pdf) + '" target="_blank" style="font-size:11.5px;color:#1d4ed8;font-weight:700;">📄 Buka PDF (' + esc(it.pdfName||"Dokumen") + ')</a>' : '') +
+        '<div style="margin-top:8px;display:flex;gap:8px;">' +
+        '<button type="button" onclick="window.moderate3vaItem(\'' + esc(it.code) + '\',\'APPROVE\')" style="background:#166534;color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">✓ Approve &amp; Tayangkan</button>' +
+        '<button type="button" onclick="window.moderate3vaItem(\'' + esc(it.code) + '\',\'REJECT\')" style="background:#991b1b;color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">✕ Tolak / Tahan</button>' +
+        '</div></div></div>';
+    }).join("");
+  }
+  window.moderate3vaItem = async function(code, decision){
+    try { await fetch(GAS_API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"moderate",pinHash:PIN_HASH,code:code,decision:decision}) }); } catch(e) {}
+    const q = JSON.parse(localStorage.getItem(LS_QUEUE)||"[]").map(x => x.code===code ? Object.assign({},x,{status:decision==="APPROVE"?"APPROVED":"REJECTED"}) : x);
+    localStorage.setItem(LS_QUEUE, JSON.stringify(q));
+    alert(decision==="APPROVE" ? ("✅ " + code + " ditayangkan ke katalog publik!") : ("⛔ " + code + " ditahan dari katalog."));
+    await syncApprovedCloud();
+    openAuthorModPanel();
+  };
+  function injectModBtn(){
+    const isOpen = sessionStorage.getItem("3va_author_session_open") === "1";
+    let b = document.getElementById("evaAuthorModQueueBtn");
+    if (!isOpen) { if (b) b.remove(); return; }
+    if (!b) {
+      b = document.createElement("button"); b.id = "evaAuthorModQueueBtn"; b.type = "button"; b.textContent = "📋 Antrean Moderasi";
+      b.style.cssText = "position:fixed;bottom:14px;right:126px;z-index:99999;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:7px 13px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;";
+      b.onclick = openAuthorModPanel; document.body.appendChild(b);
+    }
+  }
+  const readDataUrl = f => new Promise(res => { if(!f) return res(""); const r = new FileReader(); r.onload = e => res(e.target.result||""); r.onerror = () => res(""); r.readAsDataURL(f); });
+  const compressImg = f => new Promise(res => {
+    if (!f || !/^image\//i.test(f.type)) return res("");
+    const r = new FileReader();
+    r.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"), s = Math.min(1, 720 / img.width);
+        c.width = img.width * s; c.height = img.height * s;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+  function wireGatedForms(){
+    const vf = document.getElementById("vendorForm");
+    if (vf && !vf.dataset.gatedBound) {
+      vf.dataset.gatedBound = "1";
+      vf.addEventListener("submit", async function(e){
+        e.preventDefault(); e.stopImmediatePropagation();
+        const role = document.getElementById("vendorRole")?.value || "Human Expert";
+        const comp = document.getElementById("vendorCompanyName")?.value.trim() || "";
+        const lic = document.getElementById("vendorLicenseNo")?.value.trim() || "";
+        if (role === "Corporate Vendor" && (!comp || !lic)) return alert("Isi Nama Perusahaan & Nomor NIB/SBUJK.");
+        const code = (role === "Corporate Vendor" ? "3VA-VC" : "3VA-VE") + Math.floor(100 + Math.random()*899);
+        const pic = document.getElementById("vendorPicName")?.value.trim() || "Vendor";
+        const cat = document.getElementById("vendorCategory")?.value || "";
+        const ph = role==="Corporate Vendor" ? document.getElementById("vendorCorpPhoto")?.files[0] : document.getElementById("vendorHumanPhoto")?.files[0];
+        const pdf = document.getElementById("vendorDocPdf")?.files[0];
+        const p = { code:code, kind:"vendor", role:role, jobCode:(cat.match(/3VA-(?:XP|CV|SRV)-\d+/i)?.[0]||"3VA-XP-GEN"),
+          displayName:role==="Corporate Vendor"?(comp+" (PIC: "+pic+")"):pic, category:cat, region:document.getElementById("vendorRegion")?.value||"",
+          place:document.getElementById("vendorRegion")?.value||"", basis:document.getElementById("vendorRateBasis")?.value||"",
+          tariff:document.getElementById("vendorTariff")?.value.trim()||"", tier:document.getElementById("vendorTier")?.value||"",
+          scope:document.getElementById("vendorScope")?.value.trim()||"", imgData:await compressImg(ph), pdfData:await readDataUrl(pdf), pdfName:pdf?pdf.name:"" };
+        openVendor7030Modal(p, async function(pactId){
+          await submitToQueue(p);
+          if (typeof window.send3vaAutoMail==="function") window.send3vaAutoMail({ eventType:"PENDING_APPROVAL", role:"Vendor — "+role, name:p.displayName, email:document.getElementById("vendorEmail")?.value||"", whatsapp:document.getElementById("vendorWa")?.value||"-", jobCode:p.jobCode, serviceCategory:p.category, tariff:p.tariff, kycRequired:true, summary:"Ref: "+code+" | Pact: "+pactId });
+          vf.reset(); if (typeof closeModal==="function") closeModal("loginModal");
+          showMemberPopup({ name:p.displayName, role:"Service Vendor ("+role+")", code:code, pactId:pactId });
+        });
+      }, true);
+    }
+    const of = document.querySelector("#panel-owner form");
+    if (of && !of.dataset.gatedOwnerBound) {
+      of.dataset.gatedOwnerBound = "1";
+      of.addEventListener("submit", async function(e){
+        e.preventDefault(); e.stopImmediatePropagation();
+        const isP = document.getElementById("assetCat")?.value === "Land & Property";
+        const reg = document.getElementById("regRegion")?.value || "Lombok", city = document.getElementById("regCity")?.value || reg;
+        const sz = document.getElementById("inLandSize")?.value || "500", rawP = (document.getElementById("inPrice")?.value || "1,500,000,000").trim();
+        const code = (isP ? "3VA-P" : "3VA-L") + Math.floor(100 + Math.random()*899);
+        const owner = document.getElementById("ownerPicName")?.value.trim() || "Property Owner";
+        const mf = of.querySelector("#owner-step-4 input[type='file']")?.files[0];
+        const p = { code:code, kind:isP?"property":"land", role:"Owner / Developer", jobCode:code,
+          displayName:(isP?"Curated Property ":"Verified Land ")+sz+" m² — "+city, category:(document.getElementById("inPriceType")?.value||"Nett Price")+" · ATR/BPN",
+          region:reg, place:city, basis:sz+" m²", tariff:rawP.toUpperCase().startsWith("IDR")?rawP:("IDR "+rawP), tier:"ATR/BPN Curated",
+          scope:"Owner: "+owner+" · "+reg+" ("+city+")", imgData:await compressImg(mf), pdfData:/^application\/pdf$/i.test(mf?.type||"")?await readDataUrl(mf):"", pdfName:mf?mf.name:"" };
+        await submitToQueue(p);
+        if (typeof window.send3vaAutoMail==="function") window.send3vaAutoMail({ eventType:"PENDING_APPROVAL", role:"Portal OWNER", name:owner, email:document.getElementById("ownerEmail")?.value||"", whatsapp:document.getElementById("ownerWa")?.value||"-", jobCode:code, serviceCategory:p.category, tariff:p.tariff, summary:"Listing "+code+" masuk antrean moderasi." });
+        of.reset(); if (typeof closeModal==="function") closeModal("loginModal");
+        showMemberPopup({ name:owner, role:"Asset Owner / Developer", code:code });
+      }, true);
+    }
+    document.addEventListener("click", function(e){
+      if (!e.target.closest("#evaOk")) return;
+      const nm = (document.getElementById("evaSigName")?.value || document.getElementById("pactSigName")?.value || "EASTVENTURA Member").trim();
+      const rl = (document.getElementById("evaT")?.textContent || "Official Agreement").trim();
+      setTimeout(() => showMemberPopup({ name:nm, role:rl, code:"3VA-MBR-"+Math.floor(100000+Math.random()*900000) }), 250);
+    });
+  }
+  window.addEventListener("DOMContentLoaded", function(){ wireGatedForms(); syncApprovedCloud(); injectModBtn(); setInterval(injectModBtn, 1500); });
+})();
+
 </script>
 </body>
 </html>
