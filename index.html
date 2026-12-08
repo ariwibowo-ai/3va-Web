@@ -2678,7 +2678,7 @@ renderListings('property');
         lList.forEach(it => { if (!listings.some(x => x.id === it.id)) listings.unshift(it); });
         if (typeof renderListings === "function") { renderListings("land"); renderListings("property"); }
       }
-      window.dispatchEvent(new Event("DOMContentLoaded"));
+      
     } catch(e) {}
   }
   async function openAuthorModPanel(){
