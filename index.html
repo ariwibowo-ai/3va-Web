@@ -144,6 +144,9 @@
   .hero h1 { font-size: clamp(30px, 8vw, 42px) !important; margin: 12px 0 !important; }
 }
 </style>
+<script>
+window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='function')window._3vaTickFns.push(fn);};setInterval(function(){if(document.hidden)return;for(var i=0;i<window._3vaTickFns.length;i++){try{window._3vaTickFns[i]();}catch(_){}}},2500);
+</script>
 </head>
 <body>
 <noscript>
@@ -379,8 +382,9 @@
 <div style="margin-bottom:10px;padding:10px 12px;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
   <div style="font-size:12px;color:#14532d;"><strong>🏛️ Verifikasi Resmi Kementerian ATR/BPN:</strong> Cek keaslian sertifikat &amp; plot bidang tanah sebelum melanjutkan.</div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;">
-    <a href="https://www.atrbpn.go.id/cari-berkas" target="_blank" rel="noopener" style="padding:6px 11px;background:#1e3a2f;color:#fcd34d;border:1px solid #b68a4c;border-radius:6px;font-size:11.5px;font-weight:700;text-decoration:none;">📂 Cek Berkas ATR/BPN →</a>
-    <a href="https://bhumi.atrbpn.go.id/peta" target="_blank" rel="noopener" style="padding:6px 11px;background:#0f172a;color:#fff;border-radius:6px;font-size:11.5px;font-weight:700;text-decoration:none;">🗺️ Cek Peta BHUMI BPN →</a>
+    <a href="https://www.atrbpn.go.id/cari-berkas" target="_blank" rel="noopener noreferrer" style="padding:6px 11px;background:#1e3a2f;color:#fcd34d;border:1px solid #b68a4c;border-radius:6px;font-size:11.5px;font-weight:700;text-decoration:none;">📂 Cek Berkas ATR/BPN →</a>
+    <a href="https://bhumi.atrbpn.go.id/peta" target="_blank" rel="noopener noreferrer" style="padding:6px 11px;background:#0f172a;color:#fff;border-radius:6px;font-size:11.5px;font-weight:700;text-decoration:none;">🗺️ Cek Peta BHUMI BPN →</a>
+  <div style="font-size:11px;color:#334155;width:100%;">ℹ️ Buka <strong>BHUMI ATR/BPN</strong> di browser standar tanpa VPN luar negeri.</div>
   </div>
 </div>
 <div class="box-private"><strong>Strict Admin Confidentiality (Zero Public Display):</strong> Exact coordinates, certificate numbers, NIB, and owner names are stored solely in eastventura.biz.id’s private admin database for official validation via <strong>ATR/BPN (Sentuh Tanahku & BHUMI)</strong>. They are never published on the website.</div>
@@ -1174,10 +1178,10 @@ renderListings('property');
     };
   };
 
-  setInterval(injectListingCodes, 2500);
+  window.register3vaTick(injectListingCodes, 2500);
 
   // Anti-Stuck Guard: Pulihkan #loginModal (Tab 2 Buyer) secara otomatis setelah pop-up tanda tangan #evaM ditutup
-  setInterval(function() {
+  window.register3vaTick(function() {
     if (!hiddenMemberModals.length) return;
     var m = document.getElementById("evaM");
     var banner = document.getElementById("evaSelectBanner");
@@ -1496,7 +1500,7 @@ renderListings('property');
     box.appendChild(v);
   }
   window.addEventListener('DOMContentLoaded', function() { setTimeout(injectPostMajeureVault, 2500); });
-  setInterval(injectPostMajeureVault, 1500);
+  window.register3vaTick(injectPostMajeureVault, 1500);
 })();
 
 /* === 3va-calendar-pact.js === */
@@ -1773,7 +1777,7 @@ renderListings('property');
     }
   }, true);
 
-  setInterval(() => {
+  window.register3vaTick(() => {
     if (sessionStorage.getItem(SESSION_KEY) === '1' && !isAuthorOpen()) {
       setAuthorState(false);
     }
@@ -1915,7 +1919,7 @@ renderListings('property');
     dr.querySelector('#evaHideAll').onclick = function(ev) { ev.stopPropagation(); saveActiveSet(new Set()); window.apply3vaSelectiveVisibility(); };
   }
   window.addEventListener('DOMContentLoaded', () => setTimeout(window.apply3vaSelectiveVisibility, 350));
-  setInterval(window.apply3vaSelectiveVisibility, 2500);
+  window.register3vaTick(window.apply3vaSelectiveVisibility, 2500);
 })();
 
 /* === 3va-tahap4-integrator.js === */
@@ -2040,7 +2044,7 @@ renderListings('property');
     }
   });
 
-  setInterval(() => {
+  window.register3vaTick(() => {
     // ditangani oleh 3va-ux-admin-enhancer.js fixMobileMemberLogin();
     const box = document.getElementById('realtimeLedgerBox');
     if (box && !box.dataset.privUpgraded) {
@@ -2109,7 +2113,7 @@ renderListings('property');
     });
   }
 
-  setInterval(() => {
+  window.register3vaTick(() => {
     lockServiceCatalogFromFrontendEdit();
   }, 15000);
 
@@ -2172,7 +2176,7 @@ renderListings('property');
   } catch (e) {}
 
   window.addEventListener('DOMContentLoaded', applyAuthorBadgeAndExpertsVisibility);
-  setInterval(applyAuthorBadgeAndExpertsVisibility, 3000);
+  window.register3vaTick(applyAuthorBadgeAndExpertsVisibility, 3000);
 })();
 
 /* === 3va-tahap5-core.js === */
@@ -2275,23 +2279,7 @@ renderListings('property');
       wrapO._e5 = true; window.open3va = wrapO;
     }
   }
-  var C10 = ["Civil & Building Contractor","Electrical & Power Engineering (PLN / Solar / Genset)","Water & Wastewater Treatment (WTP / IPAL)","Heavy Equipment Rental (Alat Berat)","Corporate Legal, Notary & Licensing Firm","Pest & Termite Control Company","Facility Management & MEP Contractor","Fire Safety Equipment","Interior Design & Architectural Fit-Out","Public Area, Garden Maintenance & Plant Nursery"];
-  var E18 = ["Legal Advisor & Land Due Diligence","Accounting & Tax Specialist","Executive Chef & Culinary","Pastry & Bakery Specialist","Private Butler & Hospitality","Housekeeper","Pool & Spa Technician","MEP Technician (Mechanical, Electrical, Plumbing)","Civil & Structural Foreman (Mandor)","Carpenter & Woodwork Specialist","Air Conditioner (AC) Technician","Genset Technician","Water & Wastewater Treatment (WTP / IPAL) Operator","Pest & Termite Control Technician","Fire Safety Equipment Specialist","IT Programmer & Web/System Specialist","Interior Designer & Space Stylist","Public Area, Gardener & Nursery Specialist"];
   function syncSelectsAndAuthor() {
-    var uRole = document.getElementById("srvRole");
-    var uPanel = document.getElementById("panel-service");
-    var uSels = uPanel ? uPanel.querySelectorAll("select") : [];
-    var uCat = uSels.length > 1 ? uSels[1] : null;
-    if (uRole && uRole.getAttribute("data-e5") !== "1") {
-      uRole.innerHTML = "<option value=\"Human Expert\">Individual / Human Expert Service</option><option value=\"Corporate Vendor\">Corporate / Institutional Client (PT / CV / Hotel / Resort)</option>";
-      uRole.setAttribute("data-e5", "1");
-      uRole.onchange = function() { var b = document.getElementById("corpNameBox"); if (b) b.style.display = this.value === "Corporate Vendor" ? "block" : "none"; };
-    }
-    if (uRole && uCat && uCat.getAttribute("data-lr") !== uRole.value) {
-      var arr = uRole.value === "Corporate Vendor" ? C10 : E18;
-      uCat.innerHTML = arr.map(function(x) { return "<option value=\"" + x + "\">" + x + "</option>"; }).join("");
-      uCat.setAttribute("data-lr", uRole.value);
-    }
     var bd = document.getElementById("evaB");
     if (bd && isAuthorOpen() && !document.getElementById("eva5AuthorInline")) {
       var bar = document.createElement("div"); bar.id = "eva5AuthorInline";
@@ -2304,7 +2292,7 @@ renderListings('property');
       document.getElementById("aClrBtn").onclick = function() { var c = document.getElementById("aCodeIn").value.trim().toUpperCase(); var mp = getDpMap(); delete mp[c]; localStorage.setItem("eva5_dp_map", JSON.stringify(mp)); syncCatalogDp(); alert("Reset: " + c); };
     }
   }
-  setInterval(function() { syncCatalogDp(); hookAll(); syncSelectsAndAuthor(); }, 2500);
+  window.register3vaTick(function() { syncCatalogDp(); hookAll(); syncSelectsAndAuthor(); }, 2500);
 })();
 
 /* === 3va-pricelock-engine.js === */
@@ -2518,7 +2506,7 @@ renderListings('property');
     });
   }
 
-  setInterval(function(){ renderVendorAvailabilityBadges(); injectRescheduleAndOverlapGuard(); }, 1800);
+  window.register3vaTick(function(){ renderVendorAvailabilityBadges(); injectRescheduleAndOverlapGuard(); }, 1800);
 })();
 
 
@@ -2749,10 +2737,15 @@ renderListings('property');
       const res = await fetch(GAS_API + "?action=approved");
       const data = await res.json();
       if (!data || !data.ok || !Array.isArray(data.items)) return;
+      const qCache = JSON.parse(localStorage.getItem(LS_QUEUE) || "[]");
       const vList = [], lList = [];
       data.items.forEach(r => {
         if (r.kind === "vendor") vList.push({ code:r.code, role:r.role, jobCode:r.jobCode, displayName:r.displayName, category:r.category, region:r.region, basis:r.basis, tariff:r.tariff, tier:r.tier, scope:r.scope, img:r.imgUrl, pdfName:r.pdfName, pdfData:r.pdfUrl });
-        else lList.push({ id:r.code, code:r.code, type:r.kind==="property"?"property":"land", title:r.displayName, area:r.region, place:r.place, zone:r.category, status:"For Sale", badge:r.code, price:r.tariff, size:r.basis, img:r.imgUrl });
+        else {
+          const loc = qCache.find(x => x.code === r.code);
+          const gallery = (Array.isArray(r.imgs) && r.imgs.length) ? r.imgs : (loc && Array.isArray(loc.imgs) && loc.imgs.length ? loc.imgs : (r.imgUrl ? [r.imgUrl] : []));
+          lList.push({ id:r.code, code:r.code, type:r.kind==="property"?"property":"land", title:r.displayName, area:r.region, place:r.place, zone:r.category, status:"For Sale", badge:r.code, price:r.tariff, size:r.basis, img:gallery[0]||r.imgUrl||"", imgs:gallery });
+        }
       });
       localStorage.setItem(LS_VENDORS, JSON.stringify(vList));
       localStorage.setItem(LS_LISTINGS, JSON.stringify(lList));
@@ -2783,9 +2776,11 @@ renderListings('property');
     if (!items.length) { body.innerHTML = '<p style="text-align:center;color:#64748b;padding:20px;">Belum ada antrean moderasi.</p>'; return; }
     body.innerHTML = items.map(it => {
       const st = it.status || "PENDING_APPROVAL";
-      const img = it.imgUrl || it.imgData || "", pdf = it.pdfUrl || it.pdfData || "";
+      const pics = (Array.isArray(it.imgs) && it.imgs.length) ? it.imgs : ((it.imgUrl || it.imgData) ? [it.imgUrl || it.imgData] : []);
+      const pdf = it.pdfUrl || it.pdfData || "";
+      const picsHtml = pics.length ? '<div style="display:flex;gap:4px;flex-wrap:wrap;max-width:190px;">' + pics.map((u,idx) => '<img src="' + esc(u) + '" title="Foto ' + (idx+1) + '" style="width:' + (pics.length>1?'58px':'120px') + ';height:' + (pics.length>1?'58px':'90px') + ';object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;">').join('') + '</div>' : '';
       return '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap;background:#f8fafc;">' +
-        (img ? '<img src="' + esc(img) + '" style="width:120px;height:90px;object-fit:cover;border-radius:6px;">' : '') +
+        picsHtml +
         '<div style="flex:1;min-width:210px;"><div><b>' + esc(it.code) + ' · ' + esc(it.displayName) + '</b> <span style="color:#b45309;font-size:11px;font-weight:800;">[' + esc(st) + ']</span></div>' +
         '<div style="font-size:12px;color:#334155;">' + esc(it.role||it.kind) + ' · ' + esc(it.category) + ' · ' + esc(it.tariff) + '</div>' +
         (pdf ? '<a href="' + esc(pdf) + '" target="_blank" style="font-size:11.5px;color:#1d4ed8;font-weight:700;">📄 Buka PDF (' + esc(it.pdfName||"Dokumen") + ')</a>' : '') +
@@ -2851,7 +2846,7 @@ renderListings('property');
           scope:document.getElementById("vendorScope")?.value.trim()||"", imgData:await compressImg(ph), pdfData:await readDataUrl(pdf), pdfName:pdf?pdf.name:"" };
         openVendor7030Modal(p, async function(pactId){
           await submitToQueue(p);
-          if (typeof window.send3vaAutoMail==="function") window.send3vaAutoMail({ eventType:"PENDING_APPROVAL", role:"Vendor — "+role, name:p.displayName, email:document.getElementById("vendorEmail")?.value||"", whatsapp:document.getElementById("vendorWa")?.value||"-", jobCode:p.jobCode, serviceCategory:p.category, tariff:p.tariff, kycRequired:true, summary:"Ref: "+code+" | Pact: "+pactId });
+          if (typeof window.send3vaAutoMail==="function") window.send3vaAutoMail({ eventType:"PENDING_APPROVAL", role:"Service Vendor — "+role, name:p.displayName, email:document.getElementById("vendorEmail")?.value||"", whatsapp:document.getElementById("vendorWa")?.value||"-", jobCode:p.jobCode, serviceCategory:p.category, tariff:p.tariff, kycRequired:true, summary:"Ref: "+code+" | Pact: "+pactId });
           vf.reset(); if (typeof closeModal==="function") closeModal("loginModal");
           showMemberPopup({ name:p.displayName, role:"Service Vendor ("+role+")", code:code, pactId:pactId });
         });
@@ -2867,13 +2862,16 @@ renderListings('property');
         const sz = document.getElementById("inLandSize")?.value || "500", rawP = (document.getElementById("inPrice")?.value || "1,500,000,000").trim();
         const code = (isP ? "3VA-P" : "3VA-L") + Math.floor(100 + Math.random()*899);
         const owner = document.getElementById("ownerPicName")?.value.trim() || "Property Owner";
-        const mf = of.querySelector("#owner-step-4 input[type='file']")?.files[0];
+        const pFiles = [document.getElementById("ownerPhoto1")?.files[0], document.getElementById("ownerPhoto2")?.files[0], isP ? document.getElementById("ownerPhoto3")?.files[0] : null].filter(Boolean);
+        if (pFiles.length < (isP ? 3 : 2)) return alert(isP ? "Unggah 3 foto wajib untuk Land & Property." : "Unggah 2 foto wajib untuk Land Only.");
+        const imgs = [];
+        for (const pf of pFiles) { const cImg = await compressImg(pf); if (cImg) imgs.push(cImg); }
         const p = { code:code, kind:isP?"property":"land", role:"Owner / Developer", jobCode:code,
           displayName:(isP?"Curated Property ":"Verified Land ")+sz+" m² — "+city, category:(document.getElementById("inPriceType")?.value||"Nett Price")+" · ATR/BPN",
           region:reg, place:city, basis:sz+" m²", tariff:rawP.toUpperCase().startsWith("IDR")?rawP:("IDR "+rawP), tier:"ATR/BPN Curated",
-          scope:"Owner: "+owner+" · "+reg+" ("+city+")", imgData:await compressImg(mf), pdfData:/^application\/pdf$/i.test(mf?.type||"")?await readDataUrl(mf):"", pdfName:mf?mf.name:"" };
+          scope:"Owner: "+owner+" · "+reg+" ("+city+")", imgData:imgs[0]||"", imgs:imgs, pdfData:"", pdfName:"" };
         await submitToQueue(p);
-        if (typeof window.send3vaAutoMail==="function") window.send3vaAutoMail({ eventType:"PENDING_APPROVAL", role:"Portal OWNER", name:owner, email:document.getElementById("ownerEmail")?.value||"", whatsapp:document.getElementById("ownerWa")?.value||"-", jobCode:code, serviceCategory:p.category, tariff:p.tariff, summary:"Listing "+code+" masuk antrean moderasi." });
+        if (typeof window.send3vaAutoMail==="function") window.send3vaAutoMail({ eventType:"PENDING_APPROVAL", role:"Asset Owner / Developer", name:owner, email:document.getElementById("ownerEmail")?.value||"", whatsapp:document.getElementById("ownerWa")?.value||"-", jobCode:code, serviceCategory:p.category, tariff:p.tariff, summary:"Listing "+code+" masuk antrean moderasi." });
         of.reset(); if (typeof closeModal==="function") closeModal("loginModal");
         showMemberPopup({ name:owner, role:"Asset Owner / Developer", code:code });
       }, true);
@@ -2885,7 +2883,7 @@ renderListings('property');
       setTimeout(() => showMemberPopup({ name:nm, role:rl, code:"3VA-MBR-"+Math.floor(100000+Math.random()*900000) }), 250);
     });
   }
-  window.addEventListener("DOMContentLoaded", function(){ wireGatedForms(); syncApprovedCloud(); injectModBtn(); setInterval(injectModBtn, 1500); });
+  window.addEventListener("DOMContentLoaded", function(){ wireGatedForms(); syncApprovedCloud(); injectModBtn(); window.register3vaTick(injectModBtn, 1500); });
 })();
 
 </script>
