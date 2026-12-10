@@ -1305,6 +1305,7 @@ renderListings('property');
     saved.forEach(item => { if (!listings.some(x => x.id === item.id)) listings.unshift(item); });
     if (typeof renderListings === 'function') { renderListings('land'); renderListings('property'); }
   }
+  window.renderVendors = renderVendors;
   function renderVendors() {
     const srvWrap = document.querySelector('#services .wrap');
     if (!srvWrap) return;
@@ -2619,7 +2620,7 @@ renderListings('property');
       const qCache = JSON.parse(localStorage.getItem(LS_QUEUE) || "[]");
       const vList = [], lList = [];
       data.items.forEach(r => {
-        if (r.kind === "vendor") vList.push({ code:r.code, role:r.role, jobCode:r.jobCode, displayName:r.displayName, category:r.category, region:r.region, basis:r.basis, tariff:r.tariff, tier:r.tier, scope:r.scope, img:r.imgUrl, pdfName:r.pdfName, pdfData:r.pdfUrl });
+        if (r.kind === "vendor") { const loc = qCache.find(x => x.code === r.code); vList.push({ code:r.code, role:r.role, jobCode:r.jobCode, displayName:r.displayName, category:r.category, region:r.region, basis:r.basis, tariff:r.tariff, tier:r.tier, scope:r.scope, img:r.imgUrl||(loc&&loc.imgData)||"", pdfName:r.pdfName||(loc&&loc.pdfName)||"", pdfData:r.pdfUrl||(loc&&loc.pdfData)||"" }); }
         else {
           const loc = qCache.find(x => x.code === r.code);
           const gallery = (Array.isArray(r.imgs) && r.imgs.length) ? r.imgs : (loc && Array.isArray(loc.imgs) && loc.imgs.length ? loc.imgs : (r.imgUrl ? [r.imgUrl] : []));
@@ -2632,6 +2633,7 @@ renderListings('property');
         lList.forEach(it => { if (!listings.some(x => x.id === it.id)) listings.unshift(it); });
         if (typeof renderListings === "function") { renderListings("land"); renderListings("property"); }
       }
+      if (typeof window.renderVendors === "function") window.renderVendors();
       
     } catch(e) {}
   }
@@ -2717,6 +2719,7 @@ renderListings('property');
         const pic = document.getElementById("vendorPicName")?.value.trim() || "Vendor";
         const cat = document.getElementById("vendorCategory")?.value || "";
         const ph = role==="Corporate Vendor" ? document.getElementById("vendorCorpPhoto")?.files[0] : document.getElementById("vendorHumanPhoto")?.files[0];
+        if (!ph) return alert(role==="Corporate Vendor" ? "Unggah foto Basecamp / Workshop (JPG/JPEG)." : "Unggah foto profil Anda (JPG/JPEG).");
         const pdf = document.getElementById("vendorDocPdf")?.files[0];
         const p = { code:code, kind:"vendor", role:role, jobCode:(cat.match(/3VA-(?:XP|CV|SRV)-\d+/i)?.[0]||"3VA-XP-GEN"),
           displayName:role==="Corporate Vendor"?(comp+" (PIC: "+pic+")"):pic, category:cat, region:document.getElementById("vendorRegion")?.value||"",
