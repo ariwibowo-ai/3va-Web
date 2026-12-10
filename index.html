@@ -390,7 +390,7 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 <div class="box-private"><strong>Strict Admin Confidentiality (Zero Public Display):</strong> Exact coordinates, certificate numbers, NIB, and owner names are stored solely in eastventura.biz.id’s private admin database for official validation via <strong>ATR/BPN (Sentuh Tanahku & BHUMI)</strong>. They are never published on the website.</div>
 <div class="form-row">
 <label>Certificate Type *<select><option>SHM (Hak Milik)</option><option>HGB (Hak Guna Bangunan)</option><option>Hak Pakai</option><option>Master SHM + Site Plan (Developer)</option><option>Risalah Lelang Resmi (Auction)</option></select></label>
-<label>Document Verification Channel (UU PDP Aligned) *<input value="Direct via contact@eastventura.biz.id / WA Desk" readonly style="background:#f8fafc;color:#162b22;font-weight:600;"></label>
+<label>Document Verification Channel (UU PDP Aligned) *<input value="Direct via author@eastventura.biz.id / WA Desk" readonly style="background:#f8fafc;color:#162b22;font-weight:600;"></label>
 </div>
 <div class="form-row" style="margin-top:10px">
 <label>Registered Owner / Institution Name *<input id="ownerPicName" required placeholder="As stated on legal document"></label>
@@ -774,14 +774,14 @@ function submitOwner(e){
 e.preventDefault();
 let msg = document.getElementById('roleMessage');
 msg.style.display='block';
-msg.innerHTML='<strong>Submission Received — Pending ATR/BPN Verification</strong><br>Your listing dossier has been recorded for official Sentuh Tanahku / BHUMI validation. For expedited document verification, forward watermarked copies to <b>contact@eastventura.biz.id</b> or WhatsApp <b>+62 812-3707-9929</b>.<br><span style="display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;"><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
+msg.innerHTML='<strong>Submission Received — Pending ATR/BPN Verification</strong><br>Your listing dossier has been recorded for official Sentuh Tanahku / BHUMI validation. For expedited document verification, forward watermarked copies to <b>author@eastventura.biz.id</b> or WhatsApp <b>+62 812-3707-9929</b>.<br><span style="display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;"><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
 }
 
 function submitSimple(e, label){
 e.preventDefault();
 let msg = document.getElementById('roleMessage');
 msg.style.display='block';
-msg.innerHTML='<strong>'+label+' Logged</strong><br>Your submission is logged and routed to the EASTVENTURA Administration Desk (<b>contact@eastventura.biz.id</b> / WhatsApp <b>+62 812-3707-9929</b>) for verification.<br><span style="display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;"><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
+msg.innerHTML='<strong>'+label+' Logged</strong><br>Your submission is logged and routed to the EASTVENTURA Administration Desk (<b>author@eastventura.biz.id</b> / WhatsApp <b>+62 812-3707-9929</b>) for verification.<br><span style="display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;"><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>';
 }
 
 function demoSubmit(e){
@@ -799,7 +799,17 @@ box.innerHTML = "<strong>Enquiry Ready!</strong> Choose your preferred channel:<
 }
 
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('featuredCards').innerHTML=listings.filter(x=>x.status==='For Sale').slice(0,3).map(card).join('');
+window.renderFeaturedCards = function(){
+  const box = document.getElementById('featuredCards');
+  if (!box) return;
+  const favs = JSON.parse(localStorage.getItem('3va_featured_codes') || '[]');
+  const real = listings.filter(x => x.code && x.status === 'For Sale');
+  const picked = favs.map(c => real.find(x => x.code === c)).filter(Boolean);
+  real.forEach(x => { if (picked.length < 3 && !picked.some(p => p.code === x.code)) picked.push(x); });
+  const show = picked.length ? picked.slice(0, 3) : listings.filter(x => !x.code && x.status === 'For Sale').slice(0, 3);
+  box.innerHTML = show.map(card).join('');
+};
+window.renderFeaturedCards();
 renderListings('land');
 renderListings('property');
 </script>
@@ -982,7 +992,7 @@ renderListings('property');
 
 /* === 3va-checkout-module.js === */
 (function() {
-  var BANK_CONFIG = { bankName: "Official Invoice & PPAT Settlement Desk", settlementHolder: "EASTVENTURA (Verified via Admin)", settlementDesk: 'Official Settlement Desk via WA +62 812-3707-9929 / contact@eastventura.biz.id' };
+  var BANK_CONFIG = { bankName: "Official Invoice & PPAT Settlement Desk", settlementHolder: "EASTVENTURA (Verified via Admin)", settlementDesk: 'Official Settlement Desk via WA +62 812-3707-9929 / author@eastventura.biz.id' };
   var dpTimerInterval = null, isDpPaid = false, netOffsetMs = 0, netSynced = false;
   function getMonotonicNow() { return (netSynced && performance.now) ? Math.round(netOffsetMs + performance.now()) : Date.now(); }
   function syncNetworkTime(cb) {
@@ -1248,33 +1258,6 @@ renderListings('property');
     }
     return true;
   };
-  function readPdfDataUrl(file) {
-    return new Promise((resolve) => {
-      if (!file) return resolve('');
-      const r = new FileReader();
-      r.onload = (e) => resolve(e.target.result || '');
-      r.onerror = () => resolve('');
-      r.readAsDataURL(file);
-    });
-  }
-  function compressImage(file) {
-    return new Promise((resolve) => {
-      if (!file || /pdf$/i.test(file.type || file.name)) return resolve('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%25" height="100%25" fill="%23162b22"/><text x="50%25" y="50%25" fill="%23f3d27a" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">EASTVENTURA VERIFIED DOSSIER</text></svg>');
-      const r = new FileReader();
-      r.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          const s = Math.min(1, 720 / img.width);
-          c.width = img.width * s; c.height = img.height * s;
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          resolve(c.toDataURL('image/jpeg', 0.72));
-        };
-        img.src = e.target.result;
-      };
-      r.readAsDataURL(file);
-    });
-  }
   window.syncVendorForm = function() {
     const role = document.getElementById('vendorRole')?.value || 'Human Expert';
     const catSel = document.getElementById('vendorCategory');
@@ -1850,31 +1833,6 @@ renderListings('property');
 /* === 3va-tahap4-integrator.js === */
 (function(){
 
-  window.openAuthorPinModal = function() {
-    let m = document.getElementById('evaAuthorPinModal');
-    if (m) m.remove();
-    m = document.createElement('div');
-    m.id = 'evaAuthorPinModal';
-    m.style.cssText = 'position:fixed;inset:0;background:rgba(15,28,22,0.82);z-index:10099;display:flex;align-items:center;justify-content:center;padding:16px;';
-    m.innerHTML = '<div style="background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;border-radius:12px;padding:20px;max-width:340px;width:100%;font-family:system-ui,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,0.45);">' +
-      '<div style="font-size:13.5px;font-weight:700;margin-bottom:6px;">🛡️ Author Security Verification</div>' +
-      '<div style="font-size:11.5px;color:#d1dbd4;margin-bottom:12px;">Enter your private Author PIN to unlock full editing access:</div>' +
-      '<input id="evaAuthorPinInput" type="text" autocomplete="off" placeholder="•••••••" style="width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;border:1px solid #c59b27;background:#0f1d17;color:#fff;font-size:16px;letter-spacing:4px;-webkit-text-security:disc;margin-bottom:14px;">' +
-      '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
-      '<button type="button" onclick="document.getElementById(\'evaAuthorPinModal\').remove()" style="background:transparent;color:#d1dbd4;border:1px solid #4b6356;padding:6px 12px;border-radius:999px;font-size:11.5px;cursor:pointer;">Cancel</button>' +
-      '<button type="button" id="evaAuthorPinSubmit" style="background:#c59b27;color:#162b22;border:none;padding:6px 16px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;">Unlock</button>' +
-      '</div></div>';
-    document.body.appendChild(m);
-    const inp = document.getElementById('evaAuthorPinInput');
-    inp.focus();
-    const verify = () => {
-      crypto.subtle.digest('SHA-256', new TextEncoder().encode((inp.value||'').trim())).then(b=>{const x=Array.from(new Uint8Array(b)).map(v=>v.toString(16).padStart(2,'0')).join(''); if(x==='f66dfa005f4fa0dfb6ef5f97d1ccceb8a9d3230b541f9dd24cc76a3c65c6f80b'){window.is3vaSuperAdmin=true;sessionStorage.setItem('3va_author_session_open','1');sessionStorage.setItem('3va_sa_unlocked','1');if(typeof syncAuthorState==='function')syncAuthorState();m.remove();alert('Author Mode Unlocked');}else{inp.value='';inp.placeholder='Invalid PIN — Try Again';inp.style.borderColor='#ef4444';}});
-    };
-    document.getElementById('evaAuthorPinSubmit').onclick = verify;
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') verify(); });
-  };
-
-  
   document.addEventListener('click', function(e) {
     const el = e.target && e.target.closest('button, a, .navbtn');
     if (el && /member\s*login/i.test((el.textContent || '').trim())) {
@@ -1969,8 +1927,21 @@ renderListings('property');
     }
   });
 
-  window.register3vaTick(() => {
-    // ditangani oleh 3va-ux-admin-enhancer.js fixMobileMemberLogin();
+  window.applyAuthorBadgeAndExpertsVisibility = function() {
+    let vendors = [];
+    try {
+      vendors = JSON.parse(localStorage.getItem('3va_live_vendors_v1') || '[]')
+        .filter(v => v && v.displayName && !/^3VA-VE1(0[1-9]|1[0-5])$/i.test(v.code || ''));
+    } catch (e) { vendors = []; }
+    const dir = document.getElementById('liveVendorDirectory');
+    const sec = dir ? (dir.closest('section') || dir.parentElement) : null;
+    if (sec) {
+      const h = sec.querySelector('h2, h3');
+      if (h && h.textContent.indexOf('Verified Service Vendors') !== -1) h.textContent = 'Verified Human Experts';
+      sec.style.display = vendors.length > 0 ? '' : 'none';
+    }
+  };
+  window.addEventListener('DOMContentLoaded', function() {
     const box = document.getElementById('realtimeLedgerBox');
     if (box && !box.dataset.privUpgraded) {
       box.dataset.privUpgraded = '1';
@@ -1985,78 +1956,9 @@ renderListings('property');
       const btn = srvPanel.querySelector('button[type="submit"], .btn');
       if (btn) btn.addEventListener('click', (e) => { e.preventDefault(); window.openBilingualIntegrityPact({ code: '3VA-SRV-CUSTOM' }); });
     }
-  }, 15000);
-
-  // 5. STRICT CATALOG GOVERNANCE: Hapus tombol edit frontend pada kartu layanan (.service)
-  // Penambahan/editing item layanan HANYA melalui editing index.html di terminal.
-  function lockServiceCatalogFromFrontendEdit() {
     document.querySelectorAll('#services .service .eva-sa-toolbar').forEach(el => el.remove());
-  }
-
-  window.register3vaTick(() => {
-    lockServiceCatalogFromFrontendEdit();
-  }, 15000);
-
-  // 7. BERSIHKAN TOMBOL LAMA "Authorization" & PERTAHANKAN HANYA LENCANA MUNGIL "Author"
-  let lastAuthorState = null;
-
-  function applyAuthorBadgeAndExpertsVisibility() {
-    // 1. Sembunyikan tombol lama Authorization hanya jika terlihat
-    document.querySelectorAll('button, a, div').forEach(el => {
-      if (el.id === 'evaMiniAuthorBtn' || el.children.length > 0) return;
-      if (/authorization/i.test((el.textContent || '').trim()) && el.style.display !== 'none') {
-        el.style.setProperty('display', 'none', 'important');
-      }
-    });
-
-    // 2. Render tombol Author ukuran & badge elegan semula HANYA JIKA state berubah (0% kedipan)
-    const active = (sessionStorage.getItem('3va_author_session_open')==='1' || !!window.is3vaSuperAdmin);
-    const mini = document.getElementById('evaMiniAuthorBtn');
-    if (mini && lastAuthorState !== active) {
-      lastAuthorState = active;
-      mini.textContent = active ? '✦ Author (Open)' : 'Author';
-      mini.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:9998;' +
-        'background:' + (active ? '#c59b27' : '#162b22') + ';' +
-        'color:' + (active ? '#162b22' : '#f3d27a') + ';' +
-        'border:1.5px solid #c59b27;padding:7px 15px;border-radius:999px;' +
-        'font-size:12.5px;font-weight:700;letter-spacing:0.5px;line-height:1.2;' +
-        'cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.28);transition:all 0.2s ease;';
-    }
-
-    // 3. Sembunyikan seluruh box Verified Human Experts jika belum ada member terdaftar
-    let vendors = [];
-    try {
-      vendors = JSON.parse(localStorage.getItem('3va_live_vendors_v1') || '[]')
-        .filter(v => v && v.displayName && !/^3VA-VE1(0[1-9]|1[0-5])$/i.test(v.code || ''));
-    } catch (e) { vendors = []; }
-
-    document.querySelectorAll('section, div').forEach(box => {
-      const heading = box.querySelector('h2, h3');
-      if (heading && /Verified (Service Vendors|Human Experts)/i.test(heading.textContent || '')) {
-        if (heading.textContent.indexOf('Verified Service Vendors') !== -1) {
-          heading.textContent = 'Verified Human Experts';
-        }
-        // Tampilkan hanya jika ada minimal 1 Human Expert sungguhan yang terdaftar
-        const shouldShow = vendors.length > 0;
-        const targetDisp = shouldShow ? '' : 'none';
-        if (box.style.display !== targetDisp) {
-          box.style.display = targetDisp;
-        }
-      }
-    });
-  }
-
-  // Bersihkan data dummy lama (3VA-VE101..115) dari localStorage secara otomatis satu kali
-  try {
-    const raw = JSON.parse(localStorage.getItem('3va_live_vendors_v1') || '[]');
-    const cleaned = raw.filter(v => v && !/^3VA-VE1(0[1-9]|1[0-5])$/i.test(v.code || ''));
-    if (cleaned.length !== raw.length) {
-      localStorage.setItem('3va_live_vendors_v1', JSON.stringify(cleaned));
-    }
-  } catch (e) {}
-
-  window.addEventListener('DOMContentLoaded', applyAuthorBadgeAndExpertsVisibility);
-  window.register3vaTick(applyAuthorBadgeAndExpertsVisibility, 3000);
+    window.applyAuthorBadgeAndExpertsVisibility();
+  });
 })();
 
 /* === 3va-tahap5-core.js === */
@@ -2172,7 +2074,8 @@ renderListings('property');
       document.getElementById("aClrBtn").onclick = function() { var c = document.getElementById("aCodeIn").value.trim().toUpperCase(); var mp = getDpMap(); delete mp[c]; localStorage.setItem("eva5_dp_map", JSON.stringify(mp)); syncCatalogDp(); alert("Reset: " + c); };
     }
   }
-  window.register3vaTick(function() { syncCatalogDp(); hookAll(); syncSelectsAndAuthor(); }, 2500);
+  window.addEventListener('DOMContentLoaded', function() { hookAll(); syncCatalogDp(); syncSelectsAndAuthor(); });
+  window.register3vaTick(function() { syncCatalogDp(); syncSelectsAndAuthor(); }, 2500);
 })();
 
 /* === 3va-pricelock-engine.js === */
@@ -2632,6 +2535,7 @@ renderListings('property');
       if (typeof listings !== "undefined") {
         lList.forEach(it => { if (!listings.some(x => x.id === it.id)) listings.unshift(it); });
         if (typeof renderListings === "function") { renderListings("land"); renderListings("property"); }
+        if (typeof window.renderFeaturedCards === "function") window.renderFeaturedCards();
       }
       if (typeof window.renderVendors === "function") window.renderVendors();
       
@@ -2668,9 +2572,18 @@ renderListings('property');
         '<div style="margin-top:8px;display:flex;gap:8px;">' +
         '<button type="button" onclick="window.moderate3vaItem(\'' + esc(it.code) + '\',\'APPROVE\')" style="background:#166534;color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">✓ Approve &amp; Tayangkan</button>' +
         '<button type="button" onclick="window.moderate3vaItem(\'' + esc(it.code) + '\',\'REJECT\')" style="background:#991b1b;color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">✕ Tolak / Tahan</button>' +
+        (it.kind !== 'vendor' ? '<button type="button" onclick="window.toggle3vaFeatured(\'' + esc(it.code) + '\')" style="background:' + (JSON.parse(localStorage.getItem('3va_featured_codes')||'[]').includes(it.code)?'#b45309':'#334155') + ';color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">' + (JSON.parse(localStorage.getItem('3va_featured_codes')||'[]').includes(it.code)?'★ Featured':'☆ Featured') + '</button>' : '') +
         '</div></div></div>';
     }).join("");
   }
+  window.toggle3vaFeatured = function(code){
+    let favs = JSON.parse(localStorage.getItem('3va_featured_codes') || '[]');
+    if (favs.includes(code)) favs = favs.filter(c => c !== code);
+    else { if (favs.length >= 3) return alert('Maksimal 3 aset Featured. Hapus salah satu tanda ★ terlebih dahulu.'); favs.push(code); }
+    localStorage.setItem('3va_featured_codes', JSON.stringify(favs));
+    if (typeof window.renderFeaturedCards === 'function') window.renderFeaturedCards();
+    openAuthorModPanel();
+  };
   window.moderate3vaItem = async function(code, decision){
     try { await fetch(GAS_API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"moderate",pinHash:PIN_HASH,code:code,decision:decision}) }); } catch(e) {}
     const q = JSON.parse(localStorage.getItem(LS_QUEUE)||"[]").map(x => x.code===code ? Object.assign({},x,{status:decision==="APPROVE"?"APPROVED":"REJECTED"}) : x);
@@ -2762,7 +2675,11 @@ renderListings('property');
       if (!e.target.closest("#evaOk")) return;
       const nm = (document.getElementById("evaSigName")?.value || document.getElementById("pactSigName")?.value || "EASTVENTURA Member").trim();
       const rl = (document.getElementById("evaT")?.textContent || "Official Agreement").trim();
-      setTimeout(() => showMemberPopup({ name:nm, role:rl, code:"3VA-MBR-"+Math.floor(100000+Math.random()*900000) }), 250);
+      setTimeout(() => {
+        const payOpen = Array.from(document.querySelectorAll('#evaPayM, #evaPayModal, [id*="Pay"]')).some(el => el.offsetParent !== null);
+        if (payOpen || /buyer|service/i.test(rl)) return;
+        showMemberPopup({ name:nm, role:rl, code:"3VA-MBR-"+Math.floor(100000+Math.random()*900000) });
+      }, 280);
     });
   }
   window.addEventListener("DOMContentLoaded", function(){ wireGatedForms(); syncApprovedCloud(); injectModBtn(); window.register3vaTick(injectModBtn, 1500); });
