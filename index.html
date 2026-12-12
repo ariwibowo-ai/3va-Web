@@ -914,7 +914,7 @@ renderListings('property');
           : (role === "vendor")
             ? "VENDOR ONBOARDING QUEUED (0% Worker Deduction · 70/30 Milestone)"
             : "LISTING CURATION QUEUED (30-Day Active Cycle · Tiered Commission at Closing)";
-      if (!window.is3vaAuthorActive()) alert("✅ STATUS: SUBMITTED & ELECTRONICALLY SIGNED\n\nDocument ID: " + docId + "\nStatus: " + roleStatusText + "\n\nPlease check your Inbox & Spam/Junk folder for confirmation from author@eastventura.biz.id.");
+      window.evaTapConfirm("✅ STATUS: SUBMITTED & ELECTRONICALLY SIGNED\n\nDocument ID: " + docId + "\nStatus: " + roleStatusText + "\n\nPlease check your Inbox & Spam/Junk folder for confirmation from author@eastventura.biz.id.", function(){
       if(role==="service" && window.open3vaBuyerCheckout){
         window.open3vaBuyerCheckout("70% (Service Milestone)", p, hasCode ? sel.code : "3VA-SRV");
         if(cb)cb();
@@ -925,6 +925,7 @@ renderListings('property');
         document.getElementById("evaM").style.display="none";
         if(cb)cb();
       }
+      }, function(){ okBtn.disabled = false; okBtn.textContent = "✓ I Agree & Electronically Sign"; });
     };
   };
   window.is3vaSuperAdmin = (sessionStorage.getItem('3va_author_session_open')==='1');
@@ -1937,11 +1938,15 @@ renderListings('property');
       const vhash = modal.dataset.vhash || '3VA-VERIFIED';
       const vcode = modal.dataset.vcode || '3VA-SRV';
       const vprice = window._s14ActiveTariff || 0;
-      modal.remove();
-      alert('✅ STATUS: SUBMITTED · CHECKOUT READY\n\nIntegrity Pact ID: ' + vhash + '\nService: ' + vcode + (vprice > 0 ? ('\nAgreed Tariff: IDR ' + vprice.toLocaleString('en-US')) : '') + '\n\nProceeding to Official Agreement & Checkout...');
-      const cb = window._evaPactOnConfirm; window._evaPactOnConfirm = null;
-      if (typeof cb === "function") { cb(); }
-      else if (typeof window.open3va === "function") { window.open3va("service", vprice, null, { code: vcode }); }
+      window.evaTapConfirm('✅ STATUS: SUBMITTED · CHECKOUT READY\n\nIntegrity Pact ID: ' + vhash + '\nService: ' + vcode + (vprice > 0 ? ('\nAgreed Tariff: IDR ' + vprice.toLocaleString('en-US')) : '') + '\n\nProceeding to Official Agreement & Checkout...', function(){
+        modal.remove();
+        const cb = window._evaPactOnConfirm; window._evaPactOnConfirm = null;
+        if (typeof cb === "function") { cb(); }
+        else if (typeof window.open3va === "function") { window.open3va("service", vprice, null, { code: vcode }); }
+      }, function(){
+        e.target.disabled = false;
+        e.target.textContent = '✍️ I Agree and Electronically Sign → Checkout';
+      });
     }
   });
 
@@ -2718,6 +2723,25 @@ renderListings('property');
     const payBox = document.getElementById("evaPayM") || document.getElementById("evaPayModal");
     if (payBox) payBox.style.display = "none";
   }
+  window.evaTapConfirm = function(msg, onProceed, onCancel){
+    let box = document.getElementById("evaTapConfirmModal");
+    if (box) box.remove();
+    box = document.createElement("div");
+    box.id = "evaTapConfirmModal";
+    box.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:10150;display:flex;align-items:center;justify-content:center;padding:16px;";
+    const safeMsg = String(msg).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+    box.innerHTML = '<div style="background:#18202c;color:#f8fafc;border:1.5px solid #c59b27;border-radius:14px;padding:18px 20px;max-width:410px;width:100%;font-family:system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.55);">' +
+      '<div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">🌐 eastventura.biz.id</div>' +
+      '<div style="font-size:13px;line-height:1.55;margin-bottom:16px;">' + safeMsg + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;">' +
+      '<span style="font-size:10.5px;color:#94a3b8;margin-right:auto;">Tap / klik di luar kotak untuk batal</span>' +
+      '<button type="button" id="evaTapOkBtn" style="background:#c59b27;color:#111827;border:none;padding:7px 20px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;">OK</button>' +
+      '</div></div>';
+    document.body.appendChild(box);
+    const cancelAll = () => { box.remove(); if (typeof onCancel === "function") onCancel(); };
+    box.addEventListener("pointerdown", e => { if (e.target === box) { e.preventDefault(); cancelAll(); } });
+    document.getElementById("evaTapOkBtn").onclick = () => { box.remove(); if (typeof onProceed === "function") onProceed(); };
+  };
   function bindGlobalBackdropDismiss(){
     const ids = "#evaM, #evaVendor7030Modal, #evaBilingualPactModal, #evaMemberWelcomeModal, #evaPayM, #evaPayModal, #loginModal, .modal, [role='dialog']";
     const closeOv = (t) => {
@@ -2730,7 +2754,7 @@ renderListings('property');
       }
     };
     document.addEventListener("click", e => closeOv(e.target));
-    document.addEventListener("touchend", e => closeOv(e.target), { passive: true });
+    document.addEventListener("pointerdown", e => closeOv(e.target));
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         ["evaM","evaVendor7030Modal","evaBilingualPactModal","evaMemberWelcomeModal","evaPayM","evaPayModal"].forEach(id => {
