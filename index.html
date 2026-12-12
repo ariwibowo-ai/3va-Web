@@ -1862,19 +1862,37 @@ renderListings('property');
     if (typeof opts === 'string') { opts = { partyRole: opts, onConfirm: legacyCb }; }
     window._evaPactOnConfirm = (opts && typeof opts.onConfirm === 'function') ? opts.onConfirm : null;
     const vTariffEl = document.getElementById('vendorTariff');
+    const sTariffEl = document.getElementById('srvBudget') || document.querySelector('#panel-service input[placeholder*="IDR"], #panel-service input[id*="Tariff"], #panel-service input[id*="Budget"]');
     const vCatEl = document.getElementById('vendorCategory');
     const sCatEl = document.getElementById('srvUserCategory') || document.querySelector('#panel-service select:not(#srvRole)');
-    const rawVal = (opts && opts.numericTariff) || (vTariffEl && vTariffEl.value) || '';
-    const numVal = parseInt(String(rawVal).replace(/[^0-9]/g, ''), 10) || 4000000;
+    const tierEl = document.getElementById('vendorTier') || document.querySelector('#panel-service select[id*="Tier"], #panel-vendor select[id*="Tier"]');
+    const parseTariffIDR = (txt) => {
+      if (typeof txt === 'number' && txt > 0) return Math.round(txt);
+      const firstSeg = String(txt || '').split(/[-–—\/]|\bto\b|\bs\.?d\.?\b/i)[0];
+      const m = firstSeg.match(/([0-9][0-9.,]*)\s*(m|jt|juta|k|rb|ribu)?/i);
+      if (!m) return 0;
+      const digits = m[1].replace(/[.,]/g, '');
+      let n = parseInt(digits, 10) || 0;
+      const unit = (m[2] || '').toLowerCase();
+      if (unit === 'm' || unit === 'jt' || unit === 'juta') n *= 1000000;
+      else if (unit === 'k' || unit === 'rb' || unit === 'ribu') n *= 1000;
+      return n;
+    };
+    const isUserTab = document.getElementById('panel-service') && document.getElementById('panel-service').style.display !== 'none';
+    const rawVal = (opts && opts.numericTariff) || (isUserTab && sTariffEl && sTariffEl.value) || (vTariffEl && vTariffEl.value) || (sTariffEl && sTariffEl.value) || '';
+    const numVal = parseTariffIDR(rawVal) || 4000000;
+    const tierTxt = (tierEl && tierEl.value) || '';
+    const pctMatch = tierTxt.match(/(\d+(?:\.\d+)?)\s*%/);
+    const agPct = pctMatch ? parseFloat(pctMatch[1]) : 12;
     const fmt = (n) => 'IDR ' + Math.round(n).toLocaleString('en-US');
-    const agVal = Math.round(numVal * 0.12);
+    const agVal = Math.round(numVal * (agPct / 100));
     const dp70 = Math.round(numVal * 0.70);
     const bal30 = numVal - dp70;
-    const activeCode = (vCatEl && vCatEl.value) || (sCatEl && sCatEl.value) || '3VA-SRV-04';
+    const activeCode = (isUserTab && sCatEl && sCatEl.value) || (vCatEl && vCatEl.value) || (sCatEl && sCatEl.value) || '3VA-SRV-04';
     const data = Object.assign({
       code: activeCode,
       grossFee: fmt(numVal),
-      agencyFee: fmt(agVal) + ' (12% Paid Separately by Service User)',
+      agencyFee: fmt(agVal) + ' (' + agPct + '% Paid Separately by Service User)',
       netPay: fmt(numVal) + ' (70% DP: ' + fmt(dp70) + ' | 30% BAST: ' + fmt(bal30) + ')'
     }, opts || {});
     window._s14ActiveTariff = numVal;
