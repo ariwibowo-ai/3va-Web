@@ -914,7 +914,7 @@ renderListings('property');
           : (role === "vendor")
             ? "VENDOR ONBOARDING QUEUED (0% Worker Deduction · 70/30 Milestone)"
             : "LISTING CURATION QUEUED (30-Day Active Cycle · Tiered Commission at Closing)";
-      alert("✅ STATUS: SUBMITTED & ELECTRONICALLY SIGNED\n\nDocument ID: " + docId + "\nStatus: " + roleStatusText + "\n\nPlease check your Inbox & Spam/Junk folder for confirmation from author@eastventura.biz.id.");
+      if (!window.is3vaAuthorActive()) alert("✅ STATUS: SUBMITTED & ELECTRONICALLY SIGNED\n\nDocument ID: " + docId + "\nStatus: " + roleStatusText + "\n\nPlease check your Inbox & Spam/Junk folder for confirmation from author@eastventura.biz.id.");
       if(role==="service" && window.open3vaBuyerCheckout){
         window.open3vaBuyerCheckout("70% (Service Milestone)", p, hasCode ? sel.code : "3VA-SRV");
         if(cb)cb();
@@ -2712,22 +2712,33 @@ renderListings('property');
       else if (el.dataset.wasReq === "1") { el.setAttribute("required", "required"); }
     });
   }
+  function clearAuthorPreviewTimers(){
+    if (!window.is3vaAuthorActive()) return;
+    Object.keys(localStorage).forEach(k => { if (/3va_.*(timer|deadline|dp|checkout|preview)/i.test(k)) localStorage.removeItem(k); });
+    const payBox = document.getElementById("evaPayM") || document.getElementById("evaPayModal");
+    if (payBox) payBox.style.display = "none";
+  }
   function bindGlobalBackdropDismiss(){
+    const ids = "#evaM, #evaVendor7030Modal, #evaBilingualPactModal, #evaMemberWelcomeModal, #evaPayM, #evaPayModal, #loginModal, .modal, [role='dialog']";
     const closeOv = (t) => {
-      const ov = t && t.closest("#evaVendor7030Modal, #evaBilingualPactModal, #evaMemberWelcomeModal, #evaPayM, #evaPayModal, #loginModal, .modal, [role='dialog']");
+      const ov = t && t.closest(ids);
       if (ov && t === ov) {
         if (ov.id === "loginModal" && typeof closeModal === "function") closeModal("loginModal");
         else if (/^eva(Vendor7030|BilingualPact)Modal$/.test(ov.id)) ov.remove();
         else ov.style.display = "none";
+        clearAuthorPreviewTimers();
       }
     };
     document.addEventListener("click", e => closeOv(e.target));
     document.addEventListener("touchend", e => closeOv(e.target), { passive: true });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") ["evaVendor7030Modal","evaBilingualPactModal","evaMemberWelcomeModal","evaPayM","evaPayModal"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) { if (/Vendor7030|BilingualPact/.test(id)) el.remove(); else el.style.display = "none"; }
-      });
+      if (e.key === "Escape") {
+        ["evaM","evaVendor7030Modal","evaBilingualPactModal","evaMemberWelcomeModal","evaPayM","evaPayModal"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { if (/Vendor7030|BilingualPact/.test(id)) el.remove(); else el.style.display = "none"; }
+        });
+        clearAuthorPreviewTimers();
+      }
     });
   }
   window.addEventListener("DOMContentLoaded", function(){ wireGatedForms(); syncApprovedCloud(); injectModBtn(); bindGlobalBackdropDismiss(); syncGlobalAuthorShield(); window.register3vaTick(() => { injectModBtn(); syncGlobalAuthorShield(); }, 1500); });
