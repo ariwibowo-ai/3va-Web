@@ -2645,19 +2645,21 @@ renderListings('property');
         const role = document.getElementById("vendorRole")?.value || "Human Expert";
         const comp = document.getElementById("vendorCompanyName")?.value.trim() || "";
         const lic = document.getElementById("vendorLicenseNo")?.value.trim() || "";
-        if (role === "Corporate Vendor" && (!comp || !lic)) return alert("Isi Nama Perusahaan & Nomor NIB/SBUJK.");
+        const isAuth = window.is3vaAuthorActive();
+        if (!isAuth && role === "Corporate Vendor" && (!comp || !lic)) return alert("Isi Nama Perusahaan & Nomor NIB/SBUJK.");
         const code = (role === "Corporate Vendor" ? "3VA-VC" : "3VA-VE") + Math.floor(100 + Math.random()*899);
         const pic = document.getElementById("vendorPicName")?.value.trim() || "Vendor";
         const cat = document.getElementById("vendorCategory")?.value || "";
         const ph = role==="Corporate Vendor" ? document.getElementById("vendorCorpPhoto")?.files[0] : document.getElementById("vendorHumanPhoto")?.files[0];
-        if (!ph) return alert(role==="Corporate Vendor" ? "Unggah foto Basecamp / Workshop (JPG/JPEG)." : "Unggah foto profil Anda (JPG/JPEG).");
+        if (!isAuth && !ph) return alert(role==="Corporate Vendor" ? "Unggah foto Basecamp / Workshop (JPG/JPEG)." : "Unggah foto profil Anda (JPG/JPEG).");
         const pdf = document.getElementById("vendorDocPdf")?.files[0];
         const p = { code:code, kind:"vendor", role:role, jobCode:(cat.match(/3VA-(?:XP|CV|SRV)-\d+/i)?.[0]||"3VA-XP-GEN"),
           displayName:role==="Corporate Vendor"?(comp+" (PIC: "+pic+")"):pic, category:cat, region:document.getElementById("vendorRegion")?.value||"",
           place:document.getElementById("vendorRegion")?.value||"", basis:document.getElementById("vendorRateBasis")?.value||"",
           tariff:document.getElementById("vendorTariff")?.value.trim()||"", tier:document.getElementById("vendorTier")?.value||"",
-          scope:document.getElementById("vendorScope")?.value.trim()||"", imgData:await compressImg(ph), pdfData:await readDataUrl(pdf), pdfName:pdf?pdf.name:"" };
+          scope:document.getElementById("vendorScope")?.value.trim()||"", imgData:ph?(await compressImg(ph)):"", pdfData:pdf?(await readDataUrl(pdf)):"", pdfName:pdf?pdf.name:"" };
         openVendor7030Modal(p, async function(pactId){
+          if (window.is3vaAuthorActive()) { if (typeof closeModal==="function") closeModal("loginModal"); showMemberPopup({ name:p.displayName+" [AUTHOR DRY-RUN]", role:"Inspection Preview (0% Saved to DB)", code:"PREVIEW-"+code, pactId:pactId }); return; }
           await submitToQueue(p);
           if (typeof window.send3vaAutoMail==="function") window.send3vaAutoMail({ eventType:"PENDING_APPROVAL", role:"Service Vendor — "+role, name:p.displayName, email:document.getElementById("vendorEmail")?.value||"", whatsapp:document.getElementById("vendorWa")?.value||"-", jobCode:p.jobCode, serviceCategory:p.category, tariff:p.tariff, kycRequired:true, summary:"Ref: "+code+" | Pact: "+pactId });
           vf.reset(); if (typeof closeModal==="function") closeModal("loginModal");
@@ -2676,7 +2678,9 @@ renderListings('property');
         const code = (isP ? "3VA-P" : "3VA-L") + Math.floor(100 + Math.random()*899);
         const owner = document.getElementById("ownerPicName")?.value.trim() || "Property Owner";
         const pFiles = [document.getElementById("ownerPhoto1")?.files[0], document.getElementById("ownerPhoto2")?.files[0], isP ? document.getElementById("ownerPhoto3")?.files[0] : null].filter(Boolean);
-        if (pFiles.length < (isP ? 3 : 2)) return alert(isP ? "Unggah 3 foto wajib untuk Land & Property." : "Unggah 2 foto wajib untuk Land Only.");
+        const isAuthOwner = window.is3vaAuthorActive();
+        if (!isAuthOwner && pFiles.length < (isP ? 3 : 2)) return alert(isP ? "Unggah 3 foto wajib untuk Land & Property." : "Unggah 2 foto wajib untuk Land Only.");
+        if (isAuthOwner) { if (typeof closeModal==="function") closeModal("loginModal"); showMemberPopup({ name:owner+" [AUTHOR DRY-RUN]", role:"Owner Inspection Preview (0% Saved to DB)", code:"PREVIEW-"+code }); return; }
         const imgs = [];
         for (const pf of pFiles) { const cImg = await compressImg(pf); if (cImg) imgs.push(cImg); }
         const p = { code:code, kind:isP?"property":"land", role:"Owner / Developer", jobCode:code,
@@ -2700,7 +2704,33 @@ renderListings('property');
       }, 280);
     });
   }
-  window.addEventListener("DOMContentLoaded", function(){ wireGatedForms(); syncApprovedCloud(); injectModBtn(); window.register3vaTick(injectModBtn, 1500); });
+  window.is3vaAuthorActive = function(){ return !!(window.is3vaSuperAdmin || sessionStorage.getItem("3va_author_session_open") === "1"); };
+  function syncGlobalAuthorShield(){
+    const on = window.is3vaAuthorActive();
+    document.querySelectorAll("input[required], select[required], textarea[required]").forEach(el => {
+      if (on) { el.dataset.wasReq = "1"; el.removeAttribute("required"); }
+      else if (el.dataset.wasReq === "1") { el.setAttribute("required", "required"); }
+    });
+  }
+  function bindGlobalBackdropDismiss(){
+    const closeOv = (t) => {
+      const ov = t && t.closest("#evaVendor7030Modal, #evaBilingualPactModal, #evaMemberWelcomeModal, #evaPayM, #evaPayModal, #loginModal, .modal, [role='dialog']");
+      if (ov && t === ov) {
+        if (ov.id === "loginModal" && typeof closeModal === "function") closeModal("loginModal");
+        else if (/^eva(Vendor7030|BilingualPact)Modal$/.test(ov.id)) ov.remove();
+        else ov.style.display = "none";
+      }
+    };
+    document.addEventListener("click", e => closeOv(e.target));
+    document.addEventListener("touchend", e => closeOv(e.target), { passive: true });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") ["evaVendor7030Modal","evaBilingualPactModal","evaMemberWelcomeModal","evaPayM","evaPayModal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { if (/Vendor7030|BilingualPact/.test(id)) el.remove(); else el.style.display = "none"; }
+      });
+    });
+  }
+  window.addEventListener("DOMContentLoaded", function(){ wireGatedForms(); syncApprovedCloud(); injectModBtn(); bindGlobalBackdropDismiss(); syncGlobalAuthorShield(); window.register3vaTick(() => { injectModBtn(); syncGlobalAuthorShield(); }, 1500); });
 })();
 
 </script>
