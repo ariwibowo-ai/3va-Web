@@ -45,7 +45,7 @@
 .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.service{padding:22px;background:white;border:1px solid var(--line)}.service .num{font:27px Georgia,serif;color:var(--gold)}.service h3{font:19px Georgia,serif}.service p{font-size:13px;color:var(--muted)}.fee{font-size:12px;color:var(--green);font-weight:800}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.form{display:grid;gap:12px}.form label{font-size:12px;font-weight:700;color:var(--ink);display:block}.form input,.form select,.form textarea{width:100%;margin-top:5px}.form textarea{min-height:85px}
 .footer{background:#26392e;color:#eae9df;padding:45px 0 20px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}.footer p,.footer a{color:#c9d0c6;font-size:13px}.footer h4{font:20px Georgia,serif}.copyright{border-top:1px solid #ffffff25;margin-top:30px;padding-top:18px;color:#b8c1b6;font-size:11px}
-.modal{display:none;position:fixed;inset:0;background:#101710b8;z-index:50;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{background:var(--paper);width:min(720px,100%);max-height:92vh;overflow:auto;padding:28px;position:relative;border-radius:4px;box-shadow:0 20px 60px #00000040}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:26px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#101710b8;z-index:100100;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{background:var(--paper);width:min(720px,100%);max-height:92vh;overflow:auto;padding:28px;position:relative;border-radius:4px;box-shadow:0 20px 60px #00000040}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:26px;color:var(--muted)}
 .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0;border-bottom:2px solid var(--line);padding-bottom:12px}
 .tab-btn{border:1px solid var(--line);background:white;padding:12px;font-weight:800;font-size:13px;color:var(--muted);border-radius:3px;transition:.2s}.tab-btn.active{background:var(--green);color:white;border-color:var(--green)}
 .step-bar{display:flex;gap:6px;margin:14px 0}.step-pill{flex:1;height:5px;background:var(--line);border-radius:3px}.step-pill.done{background:var(--gold)}.step-pill.active{background:var(--green)}
@@ -147,6 +147,48 @@
 <script>
 window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='function')window._3vaTickFns.push(fn);};setInterval(function(){if(document.hidden)return;for(var i=0;i<window._3vaTickFns.length;i++){try{window._3vaTickFns[i]();}catch(_){}}},2500);
 </script>
+<style id="eva-s24-responsive-fix">
+.modal { z-index: 100100 !important; }
+.modal-box, #evaPactPrintable { overflow-x: hidden !important; max-width: 100% !important; }
+@media (max-width: 768px) {
+  .modal { padding: 10px !important; align-items: flex-start !important; overflow-y: auto !important; }
+  .modal-box { width: 100% !important; max-height: 92vh !important; border-radius: 10px !important; padding: 18px 14px 28px !important; margin: auto 0 !important; }
+  #panel-vendor .form-row, #panel-service .form-row, #panel-owner .form-row, #panel-buyer .form-row,
+  #evaPriceLockBox > div[style*="grid-template-columns"], #evaCorpLockBox > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  #evaPactPrintable { padding: 14px 12px !important; }
+  #evaPactPrintable table { font-size: 10.5px !important; }
+}
+</style>
+<style id="eva-s24-ios-polish">
+:root{--eva-r-sm:10px;--eva-r-md:14px;--eva-r-lg:18px;--eva-ease:cubic-bezier(.22,1,.36,1)}
+.btn,.navbtn,.tab-btn,.menu-toggle{border-radius:var(--eva-r-sm)!important;transition:transform .2s var(--eva-ease),box-shadow .2s var(--eva-ease)!important}
+.btn:active,.navbtn:active,.tab-btn:active{transform:scale(.97)}
+.hero-card,.property,.service,.feature-panel,.modal-box,.filters input,.filters select,.form input,.form select,.form textarea,details{border-radius:var(--eva-r-md)!important}
+.hero-card,.property,.service{box-shadow:0 8px 24px rgba(22,43,34,.07)}
+.modal-box{border-radius:var(--eva-r-lg)!important}
+@media(max-width:768px){
+  .topbar{padding:4px 8px!important;font-size:9.5px!important;line-height:1.3!important}
+  .navbar{padding-top:4px!important;padding-bottom:2px!important}
+  .navinner{min-height:46px!important;padding:2px 0!important}
+  .eva-uc-wrap{padding:0 0 3px!important}
+  .hero{padding:14px 0 22px!important}
+  .eyebrow{font-size:9.5px!important;letter-spacing:2px!important}
+  .hero h1{font-size:clamp(26px,7.2vw,34px)!important;line-height:1.08!important;margin:8px 0!important}
+  .hero p{font-size:13px!important;line-height:1.42!important;margin:0 0 12px!important}
+  .hero-actions{margin-top:10px!important;gap:8px!important}
+  .hero-actions .btn{padding:9px 14px!important;font-size:12.5px!important}
+}
+</style>
+<style id="eva-form-btn-polish">
+.eva-step-nav{margin-top:16px!important;display:flex!important;justify-content:space-between!important;align-items:stretch!important;gap:12px!important}
+.eva-step-nav .btn{width:auto!important;margin:0!important;min-height:44px!important;border-radius:10px!important}
+.eva-step-nav .eva-back{flex:0 0 auto!important;padding:10px 15px!important;font-size:12.5px!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.eva-step-nav .eva-next{flex:0 1 auto!important;min-width:155px!important;padding:8px 15px!important;display:inline-flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;line-height:1.25!important}
+.eva-step-nav .eva-submit{flex:1 1 auto!important;padding:10px 14px!important;font-size:12.5px!important;line-height:1.25!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+#panel-buyer button[type="submit"],#panel-vendor button[type="submit"],#panel-service button[type="submit"]{padding:11px 16px!important;font-size:13px!important;line-height:1.3!important;border-radius:10px!important}
+</style>
 </head>
 <body>
 <noscript>
@@ -243,7 +285,7 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 <details style="background:var(--white);border:1px solid var(--line);border-left:3px solid var(--green);padding:12px 16px"><summary style="font-weight:700;cursor:pointer;color:var(--green)">5. How are direct-dealing / bypass risks prevented?</summary><p class="small" style="margin-top:8px">All Property Owners, Buyers, Service Vendors, and Service Users execute a binding <strong>Digital NCNDA &amp; Anti-Bypass Agreement</strong> upon portal registration, safeguarding introduction rights, transparent commissions, and Shariah-ethical business conduct.</p></details>
 </div></div></section>
 
-<section class="section tint" id="contact"><div class="wrap two-col"><div><div class="eyebrow">Start a conversation</div><h2>Tell us what you are looking for.</h2><p>Send an enquiry about buying, selling, developer marketing partnership, legal curation, renovation or maintenance.</p><p><strong>Business area</strong><br>Lombok · Nusa Tenggara · Bali</p><div style="margin-top:12px;padding:12px 14px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);font-size:13.5px;line-height:1.6;"><strong>Official Business Desk</strong><br>Email: <a href="mailto:contact@eastventura.biz.id" style="color:var(--green);font-weight:700;text-decoration:underline;">contact@eastventura.biz.id</a><br>WhatsApp: <a href="https://wa.me/6281237079929" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;text-decoration:underline;">+62 812-3707-9929</a><br><span class="small">General enquiries, owner curation &amp; initial consultation desk.</span></div></div>
+<section class="section tint" id="contact"><div class="wrap two-col"><div><div class="eyebrow">Start a conversation</div><h2>Tell us what you are looking for.</h2><p>Send an enquiry about buying, selling, developer marketing partnership, legal curation, renovation or maintenance.</p><p><strong>Business area</strong><br>Lombok · Nusa Tenggara · Bali</p><div style="margin-top:12px;padding:12px 14px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);font-size:13.5px;line-height:1.6;"><strong>Official Business Desk</strong><br>Email: <a href="mailto:contact@eastventura.biz.id" style="color:var(--green);font-weight:700;text-decoration:underline;">contact@eastventura.biz.id</a><br>WhatsApp: <a href="https://wa.me/6281237079929" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700;text-decoration:underline;">+62 812-3707-9929</a><br><span class="small">General enquiries, owner curation &amp; initial consultation desk.</span></div></div>
 <form class="form" onsubmit="demoSubmit(event)"><label>Your name<input required placeholder="Full name"></label><div class="form-row"><label>Active Email *<input type="email" required placeholder="name@domain.com"></label><label>Active WhatsApp Number *<input type="tel" required placeholder="+62 812-..."></label></div><label>I'm interested in<select><option>Buying land / property</option><option>Selling land / property / developer project</option><option>Property services (Legal / Renovation / Maintenance)</option><option>Become a member / agent</option></select></label><label>Message<textarea placeholder="Tell us briefly about your needs"></textarea></label><button class="btn" type="submit">Prepare enquiry</button><div id="formMessage" class="small"></div></form>
 </div></section>
 </main>
@@ -294,7 +336,7 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 </label>
 </div>
 <div id="commissionBox" class="box-info"></div>
-<div style="margin-top:14px;text-align:right"><button type="button" class="btn" onclick="goOwnerStep(2)">Next: Specifications →</button></div>
+<div class="eva-step-nav" style="justify-content:flex-end!important;"><button type="button" class="btn eva-next" onclick="goOwnerStep(2)"><span style="font-weight:700;font-size:12.5px;">Next →</span><span style="font-weight:400;font-size:11.5px;opacity:.92;margin-top:2px;">Specifications</span></button></div>
 </div>
 
 <!-- STEP 2 -->
@@ -304,7 +346,7 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 <label>Regency / City (Kabupaten/Kota) *<select id="regCity"></select></label>
 </div>
 <div class="form-row" style="margin-top:10px">
-<label>Land Area (m²) *<input type="number" id="inLandSize" placeholder="e.g. 1000"></label>
+<label>Land Area (m²) *<input type="number" id="inLandSize" min="1" placeholder="e.g. 1000"></label>
 <label>Price Classification *
 <select id="inPriceType" onchange="updatePriceHint()">
 <option value="Nett Price">Nett Price (Excl. tax & legal transfer)</option>
@@ -330,7 +372,7 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 <strong style="font-size:12px;color:var(--green)">Building Specifications (Land & Property)</strong>
 <div class="form-row" style="margin-top:8px">
 <label>Property Type<select><option>Villa</option><option>Residential House</option><option>Commercial / Retail / Shophouse</option><option>Hotel / Resort / Guesthouse</option><option>Warehouse / Industrial</option></select></label>
-<label>Building Area (m²)<input type="number" placeholder="e.g. 220"></label>
+<label>Building Area (m²)<input type="number" min="1" placeholder="e.g. 220"></label>
 </div>
 <div class="form-row" style="margin-top:8px">
 <label>Bedrooms<input type="number" placeholder="e.g. 3"></label>
@@ -361,6 +403,58 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 <label class="check-item"><input type="checkbox"> Educational Zone</label>
 </div>
 
+<label style="margin-top:12px">Accessibility &amp; Estimated Travel Time (Approximately)</label>
+<div id="evaTravelBox" style="border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;position:relative;z-index:5;pointer-events:auto;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px dashed var(--line);">
+    <label class="check-item" style="margin:0;font-weight:600;cursor:pointer;"><input type="checkbox" id="chkIntlAirport"> International Airport</label>
+    <select id="inAirportDur" onchange="document.getElementById('chkIntlAirport').checked=true" style="width:auto;min-width:108px;padding:5px 10px;font-size:12.5px;cursor:pointer;">
+      <option value="< 1 hr">&lt; 1 hr</option>
+      <option value="1–2 hrs">1–2 hrs</option>
+      <option value="2–3 hrs">2–3 hrs</option>
+      <option value="> 3 hrs">&gt; 3 hrs</option>
+    </select>
+  </div>
+  <div style="padding:8px 0;border-bottom:1px dashed var(--line);">
+    <label class="check-item" style="margin:0 0 6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="chkHospital"> Hospital Access</label>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0 3px 24px;">
+      <span style="font-size:12.5px;font-weight:500;">Gov. Hospital</span>
+      <select id="inGovHospDur" onchange="document.getElementById('chkHospital').checked=true" style="width:auto;min-width:108px;padding:5px 10px;font-size:12.5px;cursor:pointer;">
+        <option value="< 1 hr">&lt; 1 hr</option>
+        <option value="1–2 hrs">1–2 hrs</option>
+        <option value="2–3 hrs">2–3 hrs</option>
+        <option value="> 3 hrs">&gt; 3 hrs</option>
+      </select>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0 0 24px;">
+      <span style="font-size:12.5px;font-weight:500;">International Hospital</span>
+      <select id="inIntlHospDur" onchange="document.getElementById('chkHospital').checked=true" style="width:auto;min-width:108px;padding:5px 10px;font-size:12.5px;cursor:pointer;">
+        <option value="< 1 hr">&lt; 1 hr</option>
+        <option value="1–2 hrs">1–2 hrs</option>
+        <option value="2–3 hrs">2–3 hrs</option>
+        <option value="> 3 hrs">&gt; 3 hrs</option>
+      </select>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);">
+    <label class="check-item" style="margin:0;font-weight:600;cursor:pointer;"><input type="checkbox" id="chkGroceries"> Groceries &amp; Supermarket</label>
+    <select id="inGroceriesDur" onchange="document.getElementById('chkGroceries').checked=true" style="width:auto;min-width:108px;padding:5px 10px;font-size:12.5px;cursor:pointer;">
+      <option value="< 1 hr">&lt; 1 hr</option>
+      <option value="1–2 hrs">1–2 hrs</option>
+      <option value="2–3 hrs">2–3 hrs</option>
+      <option value="> 3 hrs">&gt; 3 hrs</option>
+    </select>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;">
+    <label class="check-item" style="margin:0;font-weight:600;cursor:pointer;"><input type="checkbox" id="chkSouvenir"> Souvenir &amp; Local Craft Center</label>
+    <select id="inSouvenirDur" onchange="document.getElementById('chkSouvenir').checked=true" style="width:auto;min-width:108px;padding:5px 10px;font-size:12.5px;cursor:pointer;">
+      <option value="< 1 hr">&lt; 1 hr</option>
+      <option value="1–2 hrs">1–2 hrs</option>
+      <option value="2–3 hrs">2–3 hrs</option>
+      <option value="> 3 hrs">&gt; 3 hrs</option>
+    </select>
+  </div>
+</div>
+
 <label style="margin-top:12px">Infrastructure & Utilities Availability</label>
 <div class="form-row">
 <label>Road Access Width & Material<input placeholder="e.g. 5m Asphalt / 6m Paving"></label>
@@ -370,10 +464,9 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 <label>Water Supply Source<select><option>PDAM (Municipal Water)</option><option>Deep Well / Borehole</option><option>PDAM + Borehole</option><option>Spring Water Source</option></select></label>
 <label>Distance to Spring / Main Road (Optional)<input placeholder="e.g. 150m from main road"></label>
 </div>
-
-<div style="margin-top:14px;display:flex;justify-content:space-between">
-<button type="button" class="btn secondary" onclick="goOwnerStep(1)">← Back</button>
-<button type="button" class="btn" onclick="goOwnerStep(3)">Next: Legal Verification →</button>
+<div class="eva-step-nav">
+<button type="button" class="btn secondary eva-back" onclick="goOwnerStep(1)">← Back</button>
+<button type="button" class="btn eva-next" onclick="goOwnerStep(3)"><span style="font-weight:700;font-size:12.5px">Next →</span><span style="font-weight:400;font-size:11.5px;opacity:.92;margin-top:2px">Legal verification</span></button>
 </div>
 </div>
 
@@ -400,10 +493,9 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 <label>Active Email *<input type="email" id="ownerEmail" required placeholder="owner@domain.com"></label>
 <label>Active WhatsApp Number *<input type="tel" id="ownerWa" required placeholder="+62 812-..."></label>
 </div>
-<div class="box-private" style="margin-top:10px;padding:10px 12px;background:#fefce8;border-left:4px solid #b68a4c;border-radius:6px;font-size:12.5px;"><strong>🔒 Private Legal Document Policy (UU PDP No. 27/2022 Zero-Storage):</strong> Do <b>not</b> upload Certificate (SHM/HGB/SHP), Site Plan, or POA files on public web forms. After submitting this form, reply to your Reference Code email (<b>author@eastventura.biz.id</b>) or WhatsApp <b>+62 812-3707-9929</b> with watermarked copies for private ATR/BPN verification.</div>
-<div style="margin-top:14px;display:flex;justify-content:space-between">
-<button type="button" class="btn secondary" onclick="goOwnerStep(2)">← Back</button>
-<button type="button" class="btn" onclick="goOwnerStep(4)">Next: Media & Agreement →</button>
+<div class="eva-step-nav">
+<button type="button" class="btn secondary eva-back" onclick="goOwnerStep(2)">← Back</button>
+<button type="button" class="btn eva-next" onclick="goOwnerStep(4)"><span style="font-weight:700;font-size:12.5px">Next →</span><span style="font-weight:400;font-size:11.5px;opacity:.92;margin-top:2px">Media & agreement</span></button>
 </div>
 </div>
 
@@ -425,10 +517,9 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 • Listings remain active for 30 days with an automated availability check on Day 25.<br>
 • Owner/Developer agrees to honor EASTVENTURA’s commission structure for all registered eastventura.biz.id buyers and client visit vouchers.
 </div>
-<label class="check-item" style="margin-top:10px"><input type="checkbox" required> <strong>I confirm all legal details are authentic and agree to the Digital Commission & Listing Agreement.</strong></label>
-<div style="margin-top:14px;display:flex;justify-content:space-between">
-<button type="button" class="btn secondary" onclick="goOwnerStep(3)">← Back</button>
-<button type="submit" class="btn gold">Submit for BPN Verification</button>
+<div class="eva-step-nav">
+<button type="button" class="btn secondary eva-back" onclick="goOwnerStep(3)">← Back</button>
+<button type="submit" class="btn gold eva-submit">Submit for BPN Verification</button>
 </div>
 </div>
 </form>
@@ -795,7 +886,7 @@ var waText = encodeURIComponent("Halo EASTVENTURA,\n\nName: " + nm + "\nContact:
 var waUrl = "https://wa.me/6281237079929?text=" + waText;
 var box = document.getElementById("formMessage");
 box.style.marginTop = "10px";
-box.innerHTML = "<strong>Enquiry Ready!</strong> Choose your preferred channel:<br>• <a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--green);font-weight:700;text-decoration:underline;\">Send via WhatsApp (+62 812-3707-9929)</a><br>• <a href=\"" + mailUrl + "\" style=\"color:var(--green);font-weight:700;text-decoration:underline;\">Send via Email (contact@eastventura.biz.id)</a><br><span style=\'display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;\'><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>";
+box.innerHTML = "<strong>Enquiry Ready!</strong> Choose your preferred channel:<br>• <a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--green);font-weight:700;text-decoration:underline;\">Send via WhatsApp (+62 812-3707-9929)</a><br>• <a href=\"" + mailUrl + "\" style=\"color:var(--green);font-weight:700;text-decoration:underline;\">Send via Email (contact@eastventura.biz.id)</a><br><span style=\'display:inline-block;margin-top:6px;padding:4px 8px;background:#fefce8;border-left:3px solid #b68a4c;color:#1e293b;\'><strong>Email Notice:</strong> Please check your <b>Inbox</b> or <b>Spam/Junk</b> folder for your Reference Code and official email confirmation.</span>";
 }
 
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -1657,7 +1748,7 @@ renderListings('property');
       btn = document.createElement('button');
       btn.id = 'evaMiniAuthorBtn';
       btn.type = 'button';
-      btn.style.cssText = 'position:fixed;bottom:14px;right:14px;z-index:99999;border:1.5px solid #c59b27;padding:7px 15px;border-radius:6px;font-size:12.5px;font-weight:700;cursor:pointer;';
+      btn.style.cssText = 'position:fixed;bottom:8px;right:8px;z-index:2147483647;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);';
       btn.onclick = function(e) {
         e.preventDefault(); e.stopPropagation();
         if (isAuthorOpen()) {
@@ -1669,7 +1760,7 @@ renderListings('property');
       };
       document.body.appendChild(btn);
     }
-    btn.textContent = open ? 'Author · Open' : 'Author';
+    btn.textContent = open ? '🛡️ Open' : '🛡️';
     btn.style.background = open ? '#c59b27' : '#162b22';
     btn.style.color = open ? '#162b22' : '#f3d27a';
   }
@@ -1779,7 +1870,7 @@ renderListings('property');
       trig = document.createElement('button');
       trig.id = 'evaCardActivatorBtn';
       trig.type = 'button';
-      trig.style.cssText = 'position:fixed;bottom:52px;right:14px;z-index:99999;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);';
+      trig.style.cssText = 'position:fixed;bottom:39px;right:8px;z-index:2147483647;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);';
       trig.onclick = function(e) {
         e.preventDefault(); e.stopPropagation();
         drawerExpanded = !drawerExpanded;
@@ -1787,34 +1878,28 @@ renderListings('property');
       };
       document.body.appendChild(trig);
     }
-    trig.textContent = (drawerExpanded ? '✕ ' : '▤ ') + 'Card Activator (' + active.size + '/' + ALL_CODES.length + ')';
+    trig.textContent = drawerExpanded ? '✕ Activator' : '🗂️ Activator';
     trig.style.background = drawerExpanded ? '#c59b27' : '#162b22';
     trig.style.color = drawerExpanded ? '#162b22' : '#f3d27a';
 
-    if (!drawerExpanded) {
-      if (dr) dr.remove();
-      return;
-    }
+    if (!drawerExpanded) { if (dr) dr.remove(); return; }
     if (!dr) {
       dr = document.createElement('div');
       dr.id = 'evaAuthorDrawer';
-      dr.style.cssText = 'position:fixed;right:14px;bottom:92px;width:245px;max-width:86vw;max-height:68vh;overflow-y:auto;z-index:99995;background:#162b22;color:#fbf9f3;border:1.5px solid #c59b27;border-radius:10px;padding:11px 12px;box-shadow:0 12px 32px rgba(0,0,0,.42);font-size:11.5px;';
+      dr.style.cssText = 'position:fixed;right:8px;bottom:70px;width:152px;max-width:56vw;max-height:62vh;overflow-y:auto;z-index:2147483647;background:#162b22;color:#fbf9f3;border:1.5px solid #c59b27;border-radius:14px;padding:9px;box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:11px;';
       document.body.appendChild(dr);
     }
-    const mkPills = (title, codes) => '<div style="margin-top:8px;"><div style="color:#f3d27a;font-weight:700;font-size:11px;margin-bottom:4px;">' + title + '</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">' +
+    const allOn = active.size === ALL_CODES.length;
+    const mkPills = (title, codes) => '<div style="margin-top:7px;"><div style="color:#f3d27a;font-weight:700;font-size:10px;margin-bottom:3px;">' + title + '</div><div style="display:grid;grid-template-columns:1fr;gap:3px;">' +
       codes.map(c => {
         const on = active.has(c);
-        return '<button type="button" data-code="' + c + '" style="padding:4px 5px;border-radius:4px;font-family:monospace;font-size:10.5px;cursor:pointer;border:1px solid #c59b27;text-align:center;background:' + (on ? '#c59b27' : '#234235') + ';color:' + (on ? '#162b22' : '#fbf9f3') + ';font-weight:' + (on ? '800' : '500') + ';">' + (on ? '✓ ' : '') + c + '</button>';
+        return '<button type="button" data-code="' + c + '" style="width:100%;padding:4px 6px;border-radius:7px;font-family:monospace;font-size:10px;cursor:pointer;border:1px solid #c59b27;text-align:center;background:' + (on ? '#c59b27' : '#234235') + ';color:' + (on ? '#162b22' : '#fbf9f3') + ';font-weight:' + (on ? '800' : '500') + ';">' + (on ? '✓ ' : '') + c + '</button>';
       }).join('') + '</div></div>';
 
-    dr.innerHTML = '<div style="border-bottom:1px solid rgba(197,155,39,.35);padding-bottom:7px;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#f3d27a;letter-spacing:.7px;font-size:12px;">CARD ACTIVATOR</strong><span style="opacity:.85;font-size:11px;">' + active.size + '/' + ALL_CODES.length + '</span></div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">' +
-      '<button type="button" id="evaActAll" style="background:#c59b27;color:#162b22;border:none;padding:5px 6px;border-radius:4px;font-weight:700;font-size:11px;cursor:pointer;">Active (All)</button>' +
-      '<button type="button" id="evaHideAll" style="background:#7f1d1d;color:#fff;border:none;padding:5px 6px;border-radius:4px;font-weight:700;font-size:11px;cursor:pointer;">Hide (All)</button>' +
-      '</div></div>' +
-      mkPills('Land for Sale', LAND_CODES) + mkPills('Property for Sale', PROP_CODES) +
-      mkPills('Corporate Vendor', CORP_CODES) + mkPills('Human Expert', EXP_CODES);
+    dr.innerHTML = '<div style="border-bottom:1px solid rgba(197,155,39,.35);padding-bottom:6px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;"><strong style="color:#f3d27a;letter-spacing:.5px;font-size:10.5px;">ACTIVATOR</strong><span style="opacity:.85;font-size:10px;">' + active.size + '/' + ALL_CODES.length + '</span></div>' +
+      '<button type="button" id="evaToggleAllBtn" style="width:100%;background:' + (allOn ? '#c59b27' : '#991b1b') + ';color:' + (allOn ? '#162b22' : '#fff') + ';border:1px solid ' + (allOn ? '#162b22' : '#fca5a5') + ';padding:5px 6px;border-radius:8px;font-weight:800;font-size:10.5px;cursor:pointer;">' + (allOn ? 'Active (All)' : 'Hide (All)') + '</button>' +
+      '</div>' + mkPills('Land for Sale', LAND_CODES) + mkPills('Property for Sale', PROP_CODES) + mkPills('Corporate Vendor', CORP_CODES) + mkPills('Human Expert', EXP_CODES);
 
     dr.querySelectorAll('button[data-code]').forEach(b => {
       b.onclick = function(ev) {
@@ -1824,8 +1909,11 @@ renderListings('property');
         saveActiveSet(s); window.apply3vaSelectiveVisibility();
       };
     });
-    dr.querySelector('#evaActAll').onclick = function(ev) { ev.stopPropagation(); saveActiveSet(new Set(ALL_CODES)); window.apply3vaSelectiveVisibility(); };
-    dr.querySelector('#evaHideAll').onclick = function(ev) { ev.stopPropagation(); saveActiveSet(new Set()); window.apply3vaSelectiveVisibility(); };
+    dr.querySelector('#evaToggleAllBtn').onclick = function(ev) {
+      ev.stopPropagation();
+      saveActiveSet(getActiveSet().size === ALL_CODES.length ? new Set() : new Set(ALL_CODES));
+      window.apply3vaSelectiveVisibility();
+    };
   }
   window.addEventListener('DOMContentLoaded', () => setTimeout(window.apply3vaSelectiveVisibility, 350));
   window.register3vaTick(window.apply3vaSelectiveVisibility, 2500);
@@ -1900,7 +1988,7 @@ renderListings('property');
     let modal = document.getElementById('evaBilingualPactModal');
     if (modal) modal.remove();
     modal = document.createElement('div'); modal.id = 'evaBilingualPactModal';
-    modal.style.cssText = 'position:fixed;inset:0;background:rgba(15,28,22,0.82);z-index:10050;overflow-y:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start;';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(15,28,22,0.82);z-index:100250;overflow-y:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start;';
     const verifyHash = '3VA-PACT-' + Date.now().toString(36).toUpperCase();
     modal.innerHTML = '<div id="evaPactPrintable" style="background:#fff;max-width:780px;width:100%;border-radius:10px;padding:22px;border:2px solid #c59b27;color:#1a241e;font-family:Georgia,serif;">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #162b22;padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap;gap:8px;">' +
@@ -2043,7 +2131,7 @@ renderListings('property');
     };
   };
   function isAuthorOpen() {
-    return Array.from(document.querySelectorAll("button")).some(function(b) { return /Author\s*\(Open\)/i.test(b.textContent || ""); }) || window.is3vaSuperAdmin || sessionStorage.getItem("3va_sa_unlocked") === "1";
+    return !!(window.is3vaSuperAdmin || sessionStorage.getItem("3va_author_session_open") === "1" || sessionStorage.getItem("3va_sa_unlocked") === "1");
   }
   function getDpMap() { try { return JSON.parse(localStorage.getItem("eva5_dp_map") || "{}"); } catch(e) { return {}; } }
   function addWorkDays(ms, d) { var dt = new Date(ms), n = 0; while (n < d) { dt.setDate(dt.getDate() + 1); if (dt.getDay() !== 0 && dt.getDay() !== 6) n++; } return dt.getTime(); }
@@ -2292,7 +2380,7 @@ renderListings('property');
       const nt = nf ? prompt('New End Date (YYYY-MM-DD):', nf) : null;
       if(nf && nt){
         const wa = 'https://wa.me/6281237079929?text=' + encodeURIComponent('Halo EASTVENTURA, Reschedule Kode: ' + cid + ' | Jadwal Baru: ' + nf + ' s.d. ' + nt);
-        window.open(wa, '_blank');
+        window.open(wa, '_blank', 'noopener,noreferrer');
       }
     };
 
@@ -2325,6 +2413,7 @@ renderListings('property');
   let lastMailTs = 0;
 
   window.send3vaAutoMail = function(payload) {
+    if (window.is3vaAuthorActive && window.is3vaAuthorActive()) return;
     try {
       const sig = (payload.role || "") + "|" + (payload.name || "") + "|" + (payload.summary || "").slice(0, 120);
       const now = Date.now();
@@ -2591,10 +2680,10 @@ renderListings('property');
         picsHtml +
         '<div style="flex:1;min-width:210px;"><div><b>' + esc(it.code) + ' · ' + esc(it.displayName) + '</b> <span style="color:#b45309;font-size:11px;font-weight:800;">[' + esc(st) + ']</span></div>' +
         '<div style="font-size:12px;color:#334155;">' + esc(it.role||it.kind) + ' · ' + esc(it.category) + ' · ' + esc(it.tariff) + '</div>' +
-        (pdf ? '<a href="' + esc(pdf) + '" target="_blank" style="font-size:11.5px;color:#1d4ed8;font-weight:700;">📄 Buka PDF (' + esc(it.pdfName||"Dokumen") + ')</a>' : '') +
+        (pdf ? '<a href="' + esc(pdf) + '" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:#1d4ed8;font-weight:700;">📄 Buka PDF (' + esc(it.pdfName||"Dokumen") + ')</a>' : '') +
         '<div style="margin-top:8px;display:flex;gap:8px;">' +
-        '<button type="button" onclick="window.moderate3vaItem(\'' + esc(it.code) + '\',\'APPROVE\')" style="background:#166534;color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">✓ Approve &amp; Tayangkan</button>' +
-        '<button type="button" onclick="window.moderate3vaItem(\'' + esc(it.code) + '\',\'REJECT\')" style="background:#991b1b;color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">✕ Tolak / Tahan</button>' +
+        '<button type="button" onclick="window.moderate3vaItem(\'' + esc(it.code) + '\',\'APPROVE\')" style="background:#166534;color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">✓ Publish</button>' +
+        '<button type="button" onclick="window.moderate3vaItem(\'' + esc(it.code) + '\',\'REJECT\')" style="background:#991b1b;color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">✕ Hold</button>' +
         (it.kind !== 'vendor' ? '<button type="button" onclick="window.toggle3vaFeatured(\'' + esc(it.code) + '\')" style="background:' + (JSON.parse(localStorage.getItem('3va_featured_codes')||'[]').includes(it.code)?'#b45309':'#334155') + ';color:#fff;border:none;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;">' + (JSON.parse(localStorage.getItem('3va_featured_codes')||'[]').includes(it.code)?'★ Featured':'☆ Featured') + '</button>' : '') +
         '</div></div></div>';
     }).join("");
@@ -2620,8 +2709,8 @@ renderListings('property');
     let b = document.getElementById("evaAuthorModQueueBtn");
     if (!isOpen) { if (b) b.remove(); return; }
     if (!b) {
-      b = document.createElement("button"); b.id = "evaAuthorModQueueBtn"; b.type = "button"; b.textContent = "📋 Antrean Moderasi";
-      b.style.cssText = "position:fixed;bottom:14px;right:126px;z-index:99999;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:7px 13px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;";
+      b = document.createElement("button"); b.id = "evaAuthorModQueueBtn"; b.type = "button"; b.textContent = "📋 Queue";
+      b.style.cssText = "position:fixed;bottom:8px;right:82px;z-index:2147483647;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);";
       b.onclick = openAuthorModPanel; document.body.appendChild(b);
     }
   }
@@ -2728,7 +2817,7 @@ renderListings('property');
     if (box) box.remove();
     box = document.createElement("div");
     box.id = "evaTapConfirmModal";
-    box.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:10150;display:flex;align-items:center;justify-content:center;padding:16px;";
+    box.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:100500;display:flex;align-items:center;justify-content:center;padding:16px;";
     const safeMsg = String(msg).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
     box.innerHTML = '<div style="background:#18202c;color:#f8fafc;border:1.5px solid #c59b27;border-radius:14px;padding:18px 20px;max-width:410px;width:100%;font-family:system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.55);">' +
       '<div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">🌐 eastventura.biz.id</div>' +
@@ -2768,6 +2857,92 @@ renderListings('property');
   window.addEventListener("DOMContentLoaded", function(){ wireGatedForms(); syncApprovedCloud(); injectModBtn(); bindGlobalBackdropDismiss(); syncGlobalAuthorShield(); window.register3vaTick(() => { injectModBtn(); syncGlobalAuthorShield(); }, 1500); });
 })();
 
+</script>
+<script id="eva-travel-time-bridge">
+(function(){
+  const LS_TRAVEL = "3va_travel_time_map_v1";
+  function readTravelSummary(){
+    const parts = [];
+    if (document.getElementById("chkIntlAirport")?.checked) {
+      parts.push("✈️ Intl. Airport: " + (document.getElementById("inAirportDur")?.value || "< 1 hr"));
+    }
+    if (document.getElementById("chkHospital")?.checked) {
+      const gov = document.getElementById("inGovHospDur")?.value || "< 1 hr";
+      const intl = document.getElementById("inIntlHospDur")?.value || "< 1 hr";
+      parts.push("🏥 Gov. Hospital: " + gov + " · Intl. Hospital: " + intl);
+    }
+    if (document.getElementById("chkGroceries")?.checked) {
+      parts.push("🛒 Groceries: " + (document.getElementById("inGroceriesDur")?.value || "< 1 hr"));
+    }
+    if (document.getElementById("chkSouvenir")?.checked) {
+      parts.push("🎁 Souvenir Center: " + (document.getElementById("inSouvenirDur")?.value || "< 1 hr"));
+    }
+    return parts.join(" | ");
+  }
+  function bindLatestCode(){
+    const summary = readTravelSummary();
+    if (!summary) return;
+    try {
+      const q = JSON.parse(localStorage.getItem("3va_local_mod_queue_v1") || "[]");
+      const last = q.filter(x => x && x.code && /^3VA-[LP]/i.test(x.code))[0];
+      if (!last) return;
+      const map = JSON.parse(localStorage.getItem(LS_TRAVEL) || "{}");
+      map[last.code] = summary;
+      localStorage.setItem(LS_TRAVEL, JSON.stringify(map));
+      last.travelTime = summary;
+      localStorage.setItem("3va_local_mod_queue_v1", JSON.stringify(q));
+      renderTravelBadges();
+    } catch(e) {}
+  }
+  function renderTravelBadges(){
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(LS_TRAVEL) || "{}"); } catch(e) {}
+    if (!Object.keys(map).length) return;
+    document.querySelectorAll("#landCards .card, #propertyCards .card, #featuredCards .card, article").forEach(card => {
+      if (card.querySelector(".eva-travel-badge")) return;
+      const m = (card.textContent || "").match(/3VA-[LP]\d+/i);
+      if (m && map[m[0].toUpperCase()]) {
+        const tag = document.createElement("div");
+        tag.className = "eva-travel-badge small";
+        tag.style.cssText = "margin-top:6px;padding:5px 8px;background:#f4f7f4;border:1px solid #d5e0d7;border-radius:7px;color:#162b22;font-size:11px;font-weight:600;";
+        tag.textContent = map[m[0].toUpperCase()];
+        card.appendChild(tag);
+      }
+    });
+  }
+  const origAlert = window.alert;
+  window.alert = function(msg){
+    const txt = String(msg || "");
+    if (/STRICT VALIDATION/i.test(txt) && (window.is3vaSuperAdmin || sessionStorage.getItem("3va_author_session_open") === "1")) return;
+    if (!/STRICT VALIDATION/i.test(txt)) return origAlert.call(window, msg);
+    let ov = document.getElementById("evaStrictValModal");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "evaStrictValModal";
+      ov.style.cssText = "position:fixed;inset:0;z-index:2147483646;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:16px;";
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML = '<div style="background:#fff;max-width:340px;width:100%;border-radius:14px;border:2px solid #dc2626;box-shadow:0 16px 36px rgba(0,0,0,.35);overflow:hidden;">' +
+      '<div style="background:#991b1b;color:#fff;padding:10px 14px;font-weight:800;font-size:12.5px;">⚠️ STRICT VALIDATION</div>' +
+      '<div style="padding:14px;font-size:12.5px;color:#1e293b;line-height:1.45;">' + txt.replace(/^.*STRICT VALIDATION[^:]*:\s*/i, "") + '</div>' +
+      '<div style="padding:0 14px 12px;text-align:right;"><button type="button" onclick="document.getElementById(\'evaStrictValModal\').remove()" style="background:#162b22;color:#f3d27a;border:1px solid #c59b27;padding:6px 16px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">OK</button></div></div>';
+  };
+  document.addEventListener("click", function(e){
+    if (e.target && e.target.closest("#panel-owner button[type='submit'], #panel-owner .eva-submit")) {
+      setTimeout(bindLatestCode, 450);
+    }
+  }, true);
+  document.addEventListener("submit", function(e){
+    if (e.target && e.target.closest("#panel-owner")) setTimeout(bindLatestCode, 450);
+  }, true);
+  window.addEventListener("DOMContentLoaded", function(){
+    renderTravelBadges();
+    ["landCards","propertyCards","featuredCards"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) new MutationObserver(renderTravelBadges).observe(el, {childList:true, subtree:true});
+    });
+  });
+})();
 </script>
 </body>
 </html>
