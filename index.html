@@ -918,7 +918,7 @@ renderListings('property');
       if(role==="service" && window.open3vaBuyerCheckout){
         window.open3vaBuyerCheckout("70% (Service Milestone)", p, hasCode ? sel.code : "3VA-SRV");
         if(cb)cb();
-      } else if(role==="buyer" && window.open3vaBuyerCheckout && (hasCode || window.is3vaSuperAdmin || sessionStorage.getItem('3va_author_session_open')==='1' || sessionStorage.getItem('3va_sa_unlocked')==='1')){
+      } else if(role==="buyer" && window.open3vaBuyerCheckout && (hasCode || window.is3vaAuthorActive())){
         window.open3vaBuyerCheckout(pct || "5%", p || 1500000000, hasCode ? sel.code : "3VA-PREVIEW (Author Test)");
         if(cb)cb();
       } else {
