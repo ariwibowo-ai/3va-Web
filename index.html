@@ -189,6 +189,7 @@ window._3vaTickFns=[];window.register3vaTick=function(fn){if(typeof fn==='functi
 .eva-step-nav .eva-submit{flex:1 1 auto!important;padding:10px 14px!important;font-size:12.5px!important;line-height:1.25!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
 #panel-buyer button[type="submit"],#panel-vendor button[type="submit"],#panel-service button[type="submit"]{padding:11px 16px!important;font-size:13px!important;line-height:1.3!important;border-radius:10px!important}
 </style>
+<style id="eva-author-safe-pad">#loginModal .modal-box, #loginModal .modal-content, .eva-bx { padding-bottom: 58px !important; }</style>
 </head>
 <body>
 <noscript>
@@ -1748,7 +1749,7 @@ renderListings('property');
       btn = document.createElement('button');
       btn.id = 'evaMiniAuthorBtn';
       btn.type = 'button';
-      btn.style.cssText = 'position:fixed;bottom:8px;right:8px;z-index:990;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);';
+      btn.style.cssText = 'position:fixed;bottom:8px;right:8px;z-index:2147483647;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);';
       btn.onclick = function(e) {
         e.preventDefault(); e.stopPropagation();
         if (isAuthorOpen()) {
@@ -1870,7 +1871,7 @@ renderListings('property');
       trig = document.createElement('button');
       trig.id = 'evaCardActivatorBtn';
       trig.type = 'button';
-      trig.style.cssText = 'position:fixed;bottom:39px;right:8px;z-index:990;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);';
+      trig.style.cssText = 'position:fixed;bottom:39px;right:8px;z-index:2147483647;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);';
       trig.onclick = function(e) {
         e.preventDefault(); e.stopPropagation();
         drawerExpanded = !drawerExpanded;
@@ -1886,7 +1887,7 @@ renderListings('property');
     if (!dr) {
       dr = document.createElement('div');
       dr.id = 'evaAuthorDrawer';
-      dr.style.cssText = 'position:fixed;right:8px;bottom:70px;width:152px;max-width:56vw;max-height:62vh;overflow-y:auto;z-index:990;background:#162b22;color:#fbf9f3;border:1.5px solid #c59b27;border-radius:14px;padding:9px;box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:11px;';
+      dr.style.cssText = 'position:fixed;right:8px;bottom:70px;width:152px;max-width:56vw;max-height:62vh;overflow-y:auto;z-index:2147483647;background:#162b22;color:#fbf9f3;border:1.5px solid #c59b27;border-radius:14px;padding:9px;box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:11px;';
       document.body.appendChild(dr);
     }
     const allOn = active.size === ALL_CODES.length;
@@ -2710,7 +2711,7 @@ renderListings('property');
     if (!isOpen) { if (b) b.remove(); return; }
     if (!b) {
       b = document.createElement("button"); b.id = "evaAuthorModQueueBtn"; b.type = "button"; b.textContent = "📋 Queue";
-      b.style.cssText = "position:fixed;bottom:8px;right:82px;z-index:990;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);";
+      b.style.cssText = "position:fixed;bottom:8px;right:82px;z-index:2147483647;background:#162b22;color:#f3d27a;border:1.5px solid #c59b27;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6e520a,0 4px 8px rgba(0,0,0,.38);";
       b.onclick = openAuthorModPanel; document.body.appendChild(b);
     }
   }
