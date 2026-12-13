@@ -919,7 +919,7 @@ renderListings('property');
     return '<svg width="160" height="54" viewBox="0 0 '+(x+4)+' 54" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #cbd5e1;padding:2px;background:#fff">'+bars+'<text x="50%" y="50" font-size="8" font-family="monospace" text-anchor="middle" fill="#0f172a">'+code+'</text></svg>';
   };
   var w=document.createElement("div");
-  w.innerHTML='<div id="evaM" class="eva-ov"><div class="eva-bx"><div class="eva-hd"><strong id="evaT">eastventura.biz.id Official Agreement</strong><button type="button" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer" onclick="document.getElementById(\'evaM\').style.display=\'none\'">✕</button></div><div class="eva-bd" id="evaB"></div><div class="eva-ft"><button type="button" class="eva-bt bt-pdf" onclick="window.print()">⬇ Save / Print Official PDF (1 Page + Barcode)</button><button type="button" class="eva-bt bt-ok" id="evaOk">✓ I Agree &amp; Electronically Sign</button></div></div></div>';
+  w.innerHTML='<div id="evaM" class="eva-ov"><div class="eva-bx"><div class="eva-hd"><strong id="evaT">eastventura.biz.id Official Agreement</strong><button type="button" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer" onclick="document.getElementById(\'evaM\').style.display=\'none\'">✕</button></div><div class="eva-bd" id="evaB"></div><div class="eva-ft"><button type="button" class="eva-bt bt-pdf" style="display:flex;flex-direction:column;justify-content:center;" onclick="window.print()"><span style="display:block;width:100%;text-align:center;">💾 Print PDF</span><small style="display:block;width:100%;text-align:left;font-weight:400;margin-top:2px;line-height:1.25;">Official Doc + Barcode</small></button><button type="button" class="eva-bt bt-ok" id="evaOk" style="display:flex;flex-direction:column;justify-content:center;"><span style="display:block;width:100%;text-align:center;">✍️ I Agree</span><small style="display:block;width:100%;text-align:left;font-weight:400;margin-top:2px;line-height:1.25;">I Sign Electronically</small></button></div></div></div>';
   document.body.appendChild(w.firstChild);
   window.evaZoomLvl = 12;
   window.adj3vaZoom = function(delta) {
@@ -992,8 +992,8 @@ renderListings('property');
     document.getElementById("evaM").style.display="flex"; if(role==="service" && window.recalc3vaPriceLock) window.recalc3vaPriceLock(hasCode ? sel.code : "");
     var okBtn = document.getElementById("evaOk");
     okBtn.disabled = false;
-    okBtn.textContent = "✓ I Agree & Electronically Sign";
-    okBtn.style.display="inline-block";
+    okBtn.innerHTML = '<span style="display:block;width:100%;text-align:center;">✍️ I Agree</span><small style="display:block;width:100%;text-align:left;font-weight:400;margin-top:2px;line-height:1.25;">I Sign Electronically</small>';
+    okBtn.style.display="flex";
     okBtn.onclick=function(){
       if (okBtn.disabled) return;
       okBtn.disabled = true;
@@ -1016,7 +1016,7 @@ renderListings('property');
         document.getElementById("evaM").style.display="none";
         if(cb)cb();
       }
-      }, function(){ okBtn.disabled = false; okBtn.textContent = "✓ I Agree & Electronically Sign"; });
+      }, function(){ okBtn.disabled = false; okBtn.innerHTML = '<span style="display:block;width:100%;text-align:center;">✍️ I Agree</span><small style="display:block;width:100%;text-align:left;font-weight:400;margin-top:2px;line-height:1.25;">I Sign Electronically</small>'; });
     };
   };
   window.is3vaSuperAdmin = (sessionStorage.getItem('3va_author_session_open')==='1');
